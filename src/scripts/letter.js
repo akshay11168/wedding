@@ -4,7 +4,6 @@ const flap = document.querySelector('.flap');
 const seal = document.querySelector('.seal-hit');
 const foldTop = document.querySelector('.fold-top');
 const view = document.querySelector('#letter-view');
-const form = document.querySelector('.rsvp-form');
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const flapSpace = document.querySelector('.flap-space');
@@ -342,27 +341,6 @@ document.addEventListener('click', (event) => {
 
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && open) closeLetter();
-});
-
-const savedReply = window.localStorage.getItem('wedding-rsvp');
-if (savedReply && form) {
-  form.querySelector('.rsvp-thanks').hidden = false;
-}
-
-form?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const data = new FormData(form);
-  const reply = {
-    name: String(data.get('name') || '').trim(),
-    guests: String(data.get('guests') || '').trim(),
-    note: String(data.get('note') || '').trim(),
-  };
-  try {
-    window.localStorage.setItem('wedding-rsvp', JSON.stringify(reply));
-  } catch {
-    /* this device may block storage; the thank-you still confirms the click */
-  }
-  form.querySelector('.rsvp-thanks').hidden = false;
 });
 
 const hashId = window.location.hash.slice(1);

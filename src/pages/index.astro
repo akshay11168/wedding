@@ -153,13 +153,13 @@ if (site.defaultView === 'photos') {
           <article class="note" id="attire">
             <h3>Attire</h3>
             <p>Wondering what to wear? Explore our detailed dress code and find the perfect look for each celebration!</p>
-            <a class="tone-rose" href="#attire">View Dress Code Guide</a>
+            <a href="#attire">View Dress Code Guide</a>
           </article>
           <article class="note">
             <h3>Location</h3>
             <p>Find the venue and directions to join us in the City of Joy.</p>
             <p class="place">NKDA, New Town, Kolkata</p>
-            <a class="tone-amber" href="https://maps.app.goo.gl/xfpwzpoB1S2xQ8eL9" target="_blank" rel="noopener noreferrer">Find Location On Map</a>
+            <a href="https://maps.app.goo.gl/xfpwzpoB1S2xQ8eL9" target="_blank" rel="noopener noreferrer">Find Location On Map</a>
           </article>
           <article class="note">
             <h3>FAQs</h3>
@@ -232,13 +232,13 @@ if (site.defaultView === 'photos') {
           </span>
         </a>
         <p class="rsvp-hint">Click on RSVP to fill up the form</p>
-        <form class="rsvp-form" id="rsvp-form">
-          <label>Your name <input name="name" required autocomplete="name" /></label>
-          <label>Number of guests <input name="guests" type="number" min="1" value="1" required /></label>
-          <label>A note <textarea name="note" rows="3"></textarea></label>
-          <button type="submit">Send RSVP</button>
-          <p class="rsvp-thanks" hidden>Thank you. Your reply is saved on this device.</p>
-        </form>
+        <div class="rsvp-form" id="rsvp-form">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSdNs0x_r_1Jk2pM3s_lmCc1WVLYUd6L9zGuu1C4fCfROC5WXg/viewform?embedded=true"
+            title="RSVP"
+            loading="lazy"
+          >Loading the RSVP form…</iframe>
+        </div>
         <div class="rsvp-art">
           <img class="breath" src="/art/breath.png" alt="" />
           <img class="stripes" src="/art/stripes.png" alt="" />
