@@ -1,17 +1,24 @@
-const letter = document.querySelector('#letter .letter');
-const mouth = document.querySelector('.env-body');
+const letter = document.querySelector('#letter');
+const env = document.querySelector('.env');
+const flap = document.querySelector('.flap');
 const seal = document.querySelector('.seal-hit');
+const foldTop = document.querySelector('.fold-top');
 const view = document.querySelector('#letter-view');
-const back = document.querySelector('.letter-back');
+const form = document.querySelector('.rsvp-form');
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const flapMs = 850;
+const flapSpace = document.querySelector('.flap-space');
+const halfMs = 320;
 const riseMs = 800;
-const zoomMs = 900;
+const zoomMs = 1100;
 
 let savedScroll = 0;
 let animating = false;
 let open = false;
+let flapOpen = false;
+let epoch = 0;
+let seeded = false;
+let locked = false;
 
 function wait(ms) {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -21,137 +28,307 @@ function frame() {
   return new Promise((resolve) => requestAnimationFrame(resolve));
 }
 
-function placed(cx, cy, scale) {
-  const dx = cx - window.innerWidth / 2;
-  const dy = cy - window.innerHeight / 2;
-  return `translate(${dx}px, ${dy}px) scale(${scale})`;
+function clearPlace() {
+  view.style.left = '';
+  view.style.top = '';
+  view.style.width = '';
+  view.style.height = '';
+  view.style.right = '';
+  view.style.bottom = '';
+  view.style.transform = '';
+  view.style.filter = '';
+  view.style.zIndex = '';
+  view.style.position = '';
 }
 
-function mouthSpots() {
-  const rect = mouth.getBoundingClientRect();
-  const cx = rect.left + rect.width / 2;
-  const scaleIn = (rect.width * 0.58) / window.innerWidth;
-  const scaleUp = (rect.width * 0.86) / window.innerWidth;
+function mouthBox() {
+  const rect = letter.getBoundingClientRect();
+  const hUp = Math.round(Math.min(window.innerHeight * 0.7, rect.width * 1.25));
+  const tuck = Math.round(rect.height * 0.3);
   return {
-    inside: placed(cx, rect.top + rect.height * 0.62, scaleIn),
-    raised: placed(cx, rect.top - rect.height * 0.35, scaleUp),
+    x: rect.left,
+    w: rect.width,
+    yIn: rect.top,
+    hIn: rect.height,
+    yUp: rect.top - (hUp - tuck),
+    hUp,
+  };
+}
+
+function placeBox(box, y, h) {
+  view.style.right = 'auto';
+  view.style.bottom = 'auto';
+  view.style.transform = 'none';
+  view.style.left = `${box.x}px`;
+  view.style.width = `${box.w}px`;
+  view.style.top = `${y}px`;
+  view.style.height = `${h}px`;
+}
+
+function boxFrame(box, y, h, blur) {
+  return {
+    top: `${y}px`,
+    left: `${box.x}px`,
+    width: `${box.w}px`,
+    height: `${h}px`,
+    filter: `blur(${blur}px)`,
   };
 }
 
 function lockScroll() {
+  if (locked) return;
   savedScroll = window.scrollY;
   document.body.style.position = 'fixed';
   document.body.style.top = `-${savedScroll}px`;
   document.body.style.left = '0';
   document.body.style.right = '0';
   document.body.style.width = '100%';
+  locked = true;
 }
 
 function unlockScroll() {
+  if (!locked) return;
   document.body.style.position = '';
   document.body.style.top = '';
   document.body.style.left = '';
   document.body.style.right = '';
   document.body.style.width = '';
+  locked = false;
   window.scrollTo(0, savedScroll);
 }
 
+function transitionDone(el, ms) {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      el.removeEventListener('transitionend', onEnd);
+      resolve();
+    };
+    const onEnd = (event) => {
+      if (event.target === el && event.propertyName === 'transform') finish();
+    };
+    el.addEventListener('transitionend', onEnd);
+    window.setTimeout(finish, ms + 80);
+  });
+}
+
+async function flipFlap(opening, mine) {
+  if (!foldTop || flapOpen === opening) return true;
+  if (reduceMotion) {
+    if (mine !== epoch) return false;
+    foldTop.classList.toggle('is-flipped', opening);
+    foldTop.setAttribute('aria-expanded', String(opening));
+    flapOpen = opening;
+    return true;
+  }
+
+  foldTop.style.transition = `transform ${halfMs}ms ease-in`;
+  foldTop.style.transform = 'scaleY(0.02)';
+  await transitionDone(foldTop, halfMs);
+  if (mine !== epoch) return false;
+
+  foldTop.style.transition = 'none';
+  foldTop.classList.toggle('is-flipped', opening);
+  foldTop.style.transform = 'scaleY(0.02)';
+  await frame();
+  await frame();
+  if (mine !== epoch) return false;
+
+  foldTop.style.transition = `transform ${halfMs}ms ease-out`;
+  foldTop.style.transform = 'scaleY(1)';
+  await transitionDone(foldTop, halfMs);
+  if (mine !== epoch) return false;
+  foldTop.style.transition = '';
+  foldTop.style.transform = '';
+  foldTop.setAttribute('aria-expanded', String(opening));
+  flapOpen = opening;
+  return true;
+}
+
+function tuckFlap() {
+  if (foldTop) foldTop.style.zIndex = '1';
+}
+
+function restoreFlap() {
+  if (foldTop) foldTop.style.zIndex = '';
+}
+
 function finishOpen(target) {
-  view.style.transform = 'none';
   view.classList.add('is-settled');
+  clearPlace();
   animating = false;
   open = true;
-  seal.setAttribute('aria-expanded', 'true');
-  back.focus();
+  foldTop?.setAttribute('aria-expanded', 'true');
+  view.focus({ preventScroll: true });
   if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
 }
 
+function fullFrame() {
+  return {
+    top: '0px',
+    left: '0px',
+    width: `${window.innerWidth}px`,
+    height: `${window.innerHeight}px`,
+    filter: 'blur(0px)',
+  };
+}
+
+function pushLetter() {
+  if (seeded) return;
+  history.pushState({ letter: 1 }, '');
+  seeded = true;
+}
+
+function shutFast() {
+  view.getAnimations().forEach((animation) => animation.cancel());
+  clearPlace();
+  restoreFlap();
+  if (foldTop) {
+    foldTop.classList.remove('is-flipped');
+    foldTop.style.transition = '';
+    foldTop.style.transform = '';
+    foldTop.setAttribute('aria-expanded', 'false');
+  }
+  flapOpen = false;
+  letter?.classList.remove('is-opening');
+  unlockScroll();
+  animating = false;
+  open = false;
+}
+
 async function openLetter(target) {
+  if (!letter || !view) return;
   if (open) {
-    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    target?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     return;
   }
   if (animating) return;
+  const mine = ++epoch;
   animating = true;
+  pushLetter();
   letter.classList.add('is-opening');
 
+  const flipped = await flipFlap(true, mine);
+  if (!flipped || mine !== epoch) return;
+
+  tuckFlap();
   if (reduceMotion) {
     lockScroll();
-    view.hidden = false;
     finishOpen(target);
     return;
   }
 
-  await wait(flapMs);
-  const spots = mouthSpots();
+  await wait(140);
+  if (mine !== epoch) return;
   lockScroll();
-  view.hidden = false;
-  view.classList.remove('is-settled');
-  view.style.transform = spots.inside;
   await frame();
+  if (mine !== epoch) return;
+  const box = mouthBox();
+  view.classList.remove('is-settled');
+  view.style.position = 'fixed';
+  view.style.zIndex = '2';
+  placeBox(box, box.yIn, box.hIn);
+  await frame();
+  if (mine !== epoch) return;
 
   const rise = view.animate(
-    [{ transform: spots.inside }, { transform: spots.raised }],
+    [boxFrame(box, box.yIn, box.hIn, 0), boxFrame(box, box.yUp, box.hUp, 0)],
     { duration: riseMs, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' },
   );
-  await rise.finished;
+  await rise.finished.catch(() => {});
+  if (mine !== epoch) return;
+  placeBox(box, box.yUp, box.hUp);
+  rise.cancel();
 
+  view.style.zIndex = '80';
   const zoom = view.animate(
-    [{ transform: spots.raised }, { transform: 'none' }],
+    [{ ...boxFrame(box, box.yUp, box.hUp, 1.4) }, fullFrame()],
     { duration: zoomMs, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' },
   );
-  await zoom.finished;
-  rise.cancel();
+  await zoom.finished.catch(() => {});
+  if (mine !== epoch) return;
   zoom.cancel();
   finishOpen(target);
 }
 
-async function closeLetter() {
-  if (!open || animating) return;
+async function closeLetter(fromHistory = false) {
+  if (!fromHistory && seeded) {
+    history.back();
+    return;
+  }
+  if (!open && !animating) {
+    seeded = false;
+    return;
+  }
+  const mine = ++epoch;
+  seeded = false;
+  if (!open) {
+    shutFast();
+    return;
+  }
+  if (animating) return;
   animating = true;
-  view.classList.remove('is-settled');
   view.scrollTo(0, 0);
+  view.style.position = 'fixed';
+  view.style.zIndex = '80';
+  view.style.right = 'auto';
+  view.style.bottom = 'auto';
+  view.style.left = '0px';
+  view.style.top = '0px';
+  view.style.width = `${window.innerWidth}px`;
+  view.style.height = `${window.innerHeight}px`;
+  view.classList.remove('is-settled');
 
   if (reduceMotion) {
-    view.hidden = true;
-    view.style.transform = '';
+    clearPlace();
+    restoreFlap();
+    await flipFlap(false, mine);
     letter.classList.remove('is-opening');
     unlockScroll();
     animating = false;
     open = false;
-    seal.setAttribute('aria-expanded', 'false');
-    seal.focus();
+    foldTop?.focus();
     return;
   }
 
-  const spots = mouthSpots();
+  const box = mouthBox();
   const zoomOut = view.animate(
-    [{ transform: 'none' }, { transform: spots.raised }],
+    [fullFrame(), { ...boxFrame(box, box.yUp, box.hUp, 1.4) }],
     { duration: zoomMs, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
   );
   await zoomOut.finished;
+  if (mine !== epoch) return;
+  placeBox(box, box.yUp, box.hUp);
+  zoomOut.cancel();
 
+  view.style.zIndex = '2';
   const sink = view.animate(
-    [{ transform: spots.raised }, { transform: spots.inside }],
+    [boxFrame(box, box.yUp, box.hUp, 0), boxFrame(box, box.yIn, box.hIn, 0)],
     { duration: riseMs, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
   );
   await sink.finished;
-  zoomOut.cancel();
+  if (mine !== epoch) return;
   sink.cancel();
 
-  view.hidden = true;
-  view.style.transform = '';
+  clearPlace();
+  restoreFlap();
+  await flipFlap(false, mine);
   letter.classList.remove('is-opening');
-  await wait(flapMs);
   unlockScroll();
   animating = false;
   open = false;
-  seal.setAttribute('aria-expanded', 'false');
-  seal.focus();
+  foldTop?.focus();
 }
 
-seal.addEventListener('click', () => openLetter());
-back.addEventListener('click', closeLetter);
+seal?.addEventListener('click', () => openLetter());
+
+foldTop?.addEventListener('click', () => openLetter());
+
+window.addEventListener('popstate', () => {
+  if (seeded) closeLetter(true);
+});
 
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]');
@@ -166,3 +343,30 @@ document.addEventListener('click', (event) => {
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && open) closeLetter();
 });
+
+const savedReply = window.localStorage.getItem('wedding-rsvp');
+if (savedReply && form) {
+  form.querySelector('.rsvp-thanks').hidden = false;
+}
+
+form?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const reply = {
+    name: String(data.get('name') || '').trim(),
+    guests: String(data.get('guests') || '').trim(),
+    note: String(data.get('note') || '').trim(),
+  };
+  try {
+    window.localStorage.setItem('wedding-rsvp', JSON.stringify(reply));
+  } catch {
+    /* this device may block storage; the thank-you still confirms the click */
+  }
+  form.querySelector('.rsvp-thanks').hidden = false;
+});
+
+const hashId = window.location.hash.slice(1);
+if (hashId) {
+  const hashed = document.getElementById(hashId);
+  if (hashed && view.contains(hashed)) openLetter(hashed);
+}

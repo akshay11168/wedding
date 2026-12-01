@@ -1,5 +1,4 @@
 ---
-import Nav from '../components/Nav.astro';
 import { site } from '../config';
 import '../styles/site.css';
 import '../styles/invitation.css';
@@ -18,189 +17,205 @@ if (site.defaultView === 'photos') {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Outfit:wght@400;500&display=swap" rel="stylesheet" />
   </head>
-  <body>
+  <body class="invite-body">
     <article class="invite">
-      <header class="band hero">
-        <Nav />
-        <div class="hero-inner">
-          <p class="site-nav" style="padding-top:0">
-            <a href="#events">Get event details</a>
-            <a href="#attire">Get dress code</a>
-          </p>
-          <h1 class="names">Debadrita <span>&</span> Akshay</h1>
-          <figure class="polaroid">
-            <img src="/art/orchids.png" class="sticker orchids-l" alt="" />
-            <img src="/art/red-flowers.png" class="sticker orchids-r" alt="" />
-            <img src="/art/photo-boat.jpg" alt="Debadrita and Akshay on a boat at sunset" />
-            <img src="/art/tulips.png" class="sticker tulips" alt="" />
-            <img src="/art/seal-heart.png" class="sticker seal-heart" alt="" />
-            <img src="/art/moth.png" class="sticker moth" alt="" />
-          </figure>
-          <p class="married">are getting married</p>
-          <p class="date">Kolkata, January 26th, 2027</p>
+      <header class="cover">
+        <img class="corner corner-tl" src="/art/red-flowers.png" alt="" />
+        <img class="corner corner-tr" src="/art/orchids.png" alt="" />
+        <p class="cover-links">
+          <a href="#schedule">Get Event Details</a>
+          <a href="#attire">Get Dress Code</a>
+        </p>
+        <h1 class="names">Debadrita <span>&amp;</span> Akshay</h1>
+        <figure class="polaroid">
+          <img class="sticker dried" src="/art/dried.png" alt="" />
+          <img class="sticker heart-seal" src="/art/seal-heart.png" alt="" />
+          <img src="/art/photo-boat.jpg" alt="Debadrita and Akshay on a boat at sunset" />
+          <img class="sticker butterfly" src="/art/butterfly.png" alt="" />
+        </figure>
+        <p class="married">are getting married</p>
+        <p class="date">Kolkata, January 26th, 2027</p>
+        <div class="east">
+          <div>
+            <h2>From <em>East to West</em> ...</h2>
+            <p>Our Stories Found Each Other</p>
+          </div>
+          <img class="map-heart" src="/art/heart.png" alt="" />
+        </div>
+        <div class="skyline" aria-hidden="true">
+          <svg class="skyline-svg" viewBox="0 0 720 150" preserveAspectRatio="none">
+            <rect y="128" width="720" height="22" fill="#6f8f3a" />
+            <rect y="132" width="720" height="4" fill="#d2b15a" />
+            <g fill="#f2d15a">
+              <rect x="18" y="78" width="36" height="52" />
+              <rect x="28" y="62" width="14" height="18" />
+            </g>
+            <rect x="62" y="48" width="28" height="82" fill="#e23b3b" />
+            <rect x="96" y="70" width="46" height="60" fill="#2f6f8f" />
+            <polygon points="150,128 168,40 186,128" fill="#f0c14a" />
+            <rect x="196" y="58" width="54" height="72" fill="#7a2430" />
+            <rect x="258" y="86" width="40" height="44" fill="#e7b23a" />
+            <path d="M310 128 V96 H390 V128" fill="none" stroke="#7a2430" stroke-width="6" />
+            <path d="M300 96 H400 L370 78 H330 Z" fill="#8d2c32" />
+            <rect x="408" y="44" width="22" height="86" fill="#d4a017" />
+            <rect x="436" y="66" width="48" height="64" fill="#1f6b45" />
+            <rect x="492" y="80" width="34" height="50" fill="#e07a3d" />
+            <polygon points="540,128 558,36 576,128" fill="#f4d35a" />
+            <rect x="586" y="72" width="42" height="58" fill="#2f4f6f" />
+            <rect x="636" y="54" width="26" height="76" fill="#c0392b" />
+            <rect x="668" y="88" width="36" height="42" fill="#f0c14a" />
+            <circle cx="40" cy="96" r="22" fill="#2f6b3a" />
+            <rect x="36" y="108" width="8" height="22" fill="#6b4423" />
+            <circle cx="688" cy="92" r="24" fill="#3d7a45" />
+            <rect x="684" y="106" width="8" height="24" fill="#6b4423" />
+          </svg>
+          <img class="sky-van" src="/art/van.png" alt="" />
         </div>
       </header>
 
-      <section class="band east" aria-labelledby="east-title">
-        <div class="east-inner">
-          <h2 id="east-title">From <em>East to West</em> ...</h2>
-          <div class="east-grid">
-            <div class="blurb">
-              <h3>Phuchka vs Panipuri</h3>
-              <p>Add additional details here.</p>
-            </div>
-            <div class="blurb">
-              <h3>Love at first fish bite</h3>
-              <p>Add additional details here.</p>
-            </div>
-            <div class="heart-wrap">
-              <img src="/art/heart.png" alt="" />
-            </div>
-            <div class="blurb">
-              <h3>Phuchka vs Panipuri</h3>
-              <p>Add additional details here.</p>
-            </div>
-            <div class="blurb">
-              <h3>The waters ahead</h3>
-              <p>Add additional details here.</p>
-            </div>
-          </div>
-          <div class="frames">
-            <div class="frame">
-              <img class="gold" src="/art/frame.png" alt="" />
-              <img class="fill" src="/art/hands.png" alt="" />
-            </div>
-            <div class="frame">
-              <img class="gold" src="/art/frame.png" alt="" />
-              <img class="fill" src="/art/bench.png" alt="" />
-            </div>
-          </div>
+      <section class="letter" id="letter" aria-label="Envelope">
+        <div class="env-back" aria-hidden="true">
+          <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+            <path d="M12 0 L188 0 Q200 0 200 12 L200 88 Q200 100 188 100 L12 100 Q0 100 0 88 L0 12 Q0 0 12 0 Z" />
+          </svg>
         </div>
-      </section>
-
-      <section class="band doodles" aria-label="Illustrated details">
-        <div class="doodle-board">
-          <img class="d1" src="/art/cloud.png" alt="" />
-          <img class="d2" src="/art/phone.png" alt="" />
-          <img class="d3" src="/art/burst.png" alt="" />
-          <img class="d4" src="/art/speech.png" alt="" />
-          <img class="d5" src="/art/megaphone.png" alt="" />
-          <img class="d6" src="/art/cupid.png" alt="" />
-          <img class="d7" src="/art/arrows.png" alt="" />
-          <img class="d8" src="/art/hearts.png" alt="" />
-          <img class="d9" src="/art/smiley.png" alt="" />
-          <img class="d10" src="/art/bow.png" alt="" />
-          <img class="d11" src="/art/plane.png" alt="" />
-          <img class="d12" src="/art/tulip.png" alt="" />
+        <div class="fold-left" aria-hidden="true">
+          <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+            <path d="M0 12 L0 88 Q0 100 12 100 L188 100 Q200 100 189.27 94.63 L10.73 5.37 Q0 0 0 12 Z" />
+          </svg>
         </div>
-      </section>
-
-      <section class="band lace" id="letter" aria-label="Letter">
-        <div class="letter">
-          <div class="letter-scene">
-            <div class="env-body">
-              <img class="lining" src="/art/envelope-open.png" alt="" />
-              <img class="envelope" src="/art/envelope.png" alt="" />
-            </div>
-            <div class="flap">
-              <div class="flap-paper"></div>
-              <button class="seal-hit" type="button" aria-expanded="false" aria-controls="letter-view">
-                <img class="seal" src="/art/seal.png" alt="" />
-                <span class="monogram">DA</span>
-                <span class="sr-only">Open the letter</span>
-              </button>
-            </div>
-          </div>
+        <div class="fold-right" aria-hidden="true">
+          <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+            <path d="M200 12 L200 88 Q200 100 188 100 L12 100 Q0 100 10.73 94.63 L189.27 5.37 Q200 0 200 12 Z" />
+          </svg>
         </div>
-      </section>
-    </article>
-
-    <div class="letter-view" id="letter-view" hidden>
-      <button class="letter-back" type="button">Back</button>
-      <section class="band events" id="events">
-        <div class="events-inner event-collage">
-          <figure class="tilt left">
+        <div class="fold-bottom" aria-hidden="true">
+          <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+            <path d="M12 100 L188 100 Q200 100 189.71 93.83 L110.29 46.17 Q100 40 89.71 46.17 L10.29 93.83 Q0 100 12 100 Z" />
+          </svg>
+        </div>
+        <button class="fold-top" type="button" aria-expanded="false" aria-label="Envelope flap">
+          <svg class="fold-top-front" viewBox="0 0 200 50" preserveAspectRatio="none">
+            <path d="M12 0 L188 0 Q200 0 189.27 5.37 L110.73 44.63 Q100 50 89.27 44.63 L10.73 5.37 Q0 0 12 0 Z" />
+          </svg>
+          <span class="tap">Tap to Open</span>
+          <span class="seal-mark">
+            <img class="seal" src="/art/seal.png" alt="" />
+            <span class="monogram" aria-hidden="true">DA</span>
+          </span>
+          <svg class="fold-top-back" viewBox="0 0 200 50" preserveAspectRatio="none">
+            <path d="M12 50 L188 50 Q200 50 189.27 44.63 L110.73 5.37 Q100 0 89.27 5.37 L10.73 44.63 Q0 50 12 50 Z" />
+          </svg>
+        </button>
+        <div class="letter-view" id="letter-view" tabindex="-1">
+      <div class="letter-sheet">
+      <section class="band knot">
+        <div class="knot-copy">
+          <h2>We're tying the knot!</h2>
+          <p class="when-line">Kolkata, January 25th &amp; 26th, 2027</p>
+          <p>A new chapter, a shared dream, and a lifetime of choosing each other awaits, and we'd love for you to be part of this beautiful milestone in our lives.</p>
+          <p>Join us in Kolkata for two special wedding ceremonies as we celebrate our Bengali and Maharashtrian roots, honour the traditions that make us who we are, and begin our forever surrounded by the love and blessings of our family and friends.</p>
+        </div>
+        <div class="knot-photos">
+          <img class="sprig" src="/art/wildflowers.png" alt="" />
+          <figure class="shot shot-bridge">
+            <img src="/art/photo-bridge.jpg" alt="Howrah Bridge at sunset" />
+          </figure>
+          <figure class="shot shot-victoria">
             <img src="/art/photo-victoria.jpg" alt="Victoria Memorial, Kolkata" />
           </figure>
-          <article class="card">
-            <h3>Maharashtrian & Bengali wedding ceremony</h3>
-            <p>January 26th, 2027</p>
-            <p>4th & 5th Floor, NKDA, Action Area 1, New Town, Kolkata</p>
-          </article>
-          <figure class="tilt right">
-            <img src="/art/photo-hands.jpg" alt="Hands at sunset" />
+          <div class="shot-card">
+            <p class="card-date">January 25th &amp; 26th, 2027</p>
+            <p>NKDA, New Town, Kolkata</p>
+          </div>
+          <div class="shot-envelope">
+            <img src="/art/envelope-open.png" alt="" />
+            <p>With All Our Love,<br />We Invite You</p>
+          </div>
+          <figure class="shot shot-hands">
+            <img src="/art/photo-hands.jpg" alt="Hands with wedding jewelry" />
           </figure>
-          <article class="card">
-            <h3>Haldi & Sangeet</h3>
-            <p>January 25th, 2027</p>
-            <p>Ground Floor, NKDA Lawn, Action Area 1, New Town, Kolkata</p>
+          <img class="shot-butterfly" src="/art/butterfly.png" alt="" />
+          <img class="shot-stamp" src="/art/postage.png" alt="" />
+          <img class="shot-taxi" src="/art/taxi.png" alt="" />
+          <img class="shot-tickets" src="/art/tickets.png" alt="" />
+        </div>
+      </section>
+
+      <section class="band nitty" aria-labelledby="nitty-title">
+        <h2 id="nitty-title">The <em>Nitty Gritty</em> Of It All...</h2>
+        <div class="note-row">
+          <article class="note" id="ceremonies">
+            <h3>Ceremonies</h3>
+            <p>We're saying “I do” twice! Come celebrate with us as we honour both our Maharashtrian and Bengali wedding traditions.</p>
+            <a href="#schedule">Explore Event Schedule</a>
           </article>
-          <img src="/art/taxi.png" alt="" width="180" />
-          <img src="/art/hibiscus.png" alt="" width="140" />
+          <article class="note" id="attire">
+            <h3>Attire</h3>
+            <p>Wondering what to wear? Explore our detailed dress code and find the perfect look for each celebration!</p>
+            <a class="tone-rose" href="#attire">View Dress Code Guide</a>
+          </article>
+          <article class="note">
+            <h3>Location</h3>
+            <p>Find the venue and directions to join us in the City of Joy.</p>
+            <p class="place">NKDA, New Town, Kolkata</p>
+            <a class="tone-amber" href="https://maps.app.goo.gl/xfpwzpoB1S2xQ8eL9" target="_blank" rel="noopener noreferrer">Find Location On Map</a>
+          </article>
+          <article class="note">
+            <h3>FAQs</h3>
+            <p>Have questions? Find answers to a few things you might want to know before the big day.</p>
+            <a href="#faq">Know Before You Go</a>
+          </article>
         </div>
+        <img class="nitty-butterfly" src="/art/butterfly.png" alt="" />
+        <img class="nitty-camera" src="/art/camera.png" alt="" />
+        <img class="nitty-lantern" src="/art/lantern.png" alt="" />
+        <img class="nitty-blossom" src="/art/blossom.png" alt="" />
       </section>
 
-      <section class="band notes" aria-labelledby="about-title">
-        <div class="notes-inner">
-          <h2 id="about-title">About the <em>events</em></h2>
-          <div class="note-row">
-            <article class="note">
-              <h3>Ceremony</h3>
-              <p>Add additional details here.</p>
-            </article>
-            <article class="note">
-              <h3>Reception</h3>
-              <p>Add additional details here.</p>
-            </article>
-            <article class="note" id="attire">
-              <h3>Attire</h3>
-              <p>Add additional details here.</p>
-            </article>
-          </div>
+      <section class="band schedule" id="schedule" aria-labelledby="schedule-title">
+        <div class="schedule-intro">
+          <h2 id="schedule-title"><em>Schedule</em> Of The Events</h2>
+          <a class="handy" href="#schedule">Keep the Schedule Handy</a>
+          <img src="/art/lantern.png" alt="" width="90" />
+          <p class="when">Kolkata,<br />January 25th &amp; 26th, 2027</p>
         </div>
-      </section>
-
-      <section class="band schedule" aria-labelledby="schedule-title">
-        <div class="schedule-inner">
-          <div>
-            <h2 id="schedule-title"><em>Schedule</em> of the events</h2>
-            <p class="when">Kolkata, January 25th & 26th, 2027</p>
-            <img src="/art/lantern.png" alt="" width="120" />
-          </div>
-          <div>
-            <article>
-              <h3>3:30 PM — Guest arrival & welcome drinks</h3>
-              <p>Sip, settle in, and enjoy the view.</p>
-            </article>
-            <article>
-              <h3>4:30 PM — Wedding ceremony</h3>
-              <p>Our vows by the sea.</p>
-            </article>
-            <article>
-              <h3>5:30 PM — Sunset cocktails & photos</h3>
-              <p>Light bites and drinks while we capture golden hour.</p>
-            </article>
-            <article>
-              <h3>6:30 PM — Dinner & celebration</h3>
-              <p>A relaxed evening with food, toasts, and dancing.</p>
-            </article>
-          </div>
+        <div class="schedule-list">
+          <article>
+            <p class="meta">Jan 25th, Morning, Kolkata · NKDA, Lawn</p>
+            <h3>Day 1, 12:00 PM Onwards | Haldi Hues</h3>
+            <p>A sunny morning of yellow hues and happy smiles, starting with welcome drinks, joyful Haldi festivities, and a hearty Bengali-style lunch.</p>
+          </article>
+          <article>
+            <p class="meta">Jan 25th, Evening, Kolkata · NKDA, Lawn</p>
+            <h3>Day 1, 06:00 PM Onwards | Sangeet Soirée</h3>
+            <p>An evening under the stars, filled with music, dancing, and endless fun, with snacks, refreshments, and dinner to keep the celebrations going.</p>
+          </article>
+          <article>
+            <p class="meta">Jan 26th, Morning, Kolkata · NKDA, Rooftop &amp; Banquet</p>
+            <h3>Day 2, 10:00 AM Onwards | Maharastrian Wedding</h3>
+            <p>A beautiful morning beginning with breakfast, followed by Maharashtrian wedding traditions, blessings, and an intimate lunch as we begin our forever.</p>
+          </article>
+          <article>
+            <p class="meta">Jan 26th, Evening, Kolkata · NKDA, Rooftop &amp; Banquet</p>
+            <h3>Day 2, 06:00 PM Onwards | Bengali Wedding</h3>
+            <p>An evening of Bengali wedding traditions, with a spread of delicious bites, a festive dinner, and all our favourite people gathered to celebrate our forever.</p>
+          </article>
         </div>
       </section>
 
       <section class="band gift">
-        <div class="gift-inner">
-          <img class="cameo" src="/art/cameo.png" alt="" />
-          <h2>Your <em>presence</em> is the greatest gift of all.</h2>
-          <p>Add additional details here.</p>
-          <div class="boats">
-            <img src="/art/boat.png" alt="" />
-            <img src="/art/boat-2.png" alt="" />
-          </div>
+        <img class="cameo" src="/art/cameo.png" alt="" />
+        <h2>Your <em>Presence</em> Is The <em>Greatest Gift</em> Of All...</h2>
+        <p>The best part of our celebration is having our favourite people by our side. We're dreaming of two days filled with warm hugs, familiar faces, heartfelt moments, and the kind of joy that comes from being surrounded by those closest to us. And of course, it wouldn't be the same without you!</p>
+        <p>Help us make these moments extra special by confirming your RSVP and letting us know who's joining the celebrations. We can't wait to share this little, love-filled chapter with you!</p>
+        <div class="boats">
+          <img src="/art/boat.png" alt="" />
+          <img src="/art/boat-2.png" alt="" />
         </div>
       </section>
 
-      <div class="filmstrip" aria-label="Illustrated scenes">
+      <div class="filmstrip" aria-hidden="true">
         <img src="/art/dance.png" alt="" />
         <img src="/art/run.png" alt="" />
         <img src="/art/couple-red.png" alt="" />
@@ -209,21 +224,108 @@ if (site.defaultView === 'photos') {
 
       <footer class="band rsvp">
         <p class="hashtag">#SeeYouAtTheAisle</p>
-        <div class="plaque">
+        <a class="plaque" href="#rsvp-form">
           <img class="board" src="/art/plaque.png" alt="" />
-          <div class="words">
-            <h2>RSVP</h2>
-            <p>by Dec 1st, 2026</p>
-          </div>
-        </div>
+          <span class="words">
+            <span class="plaque-title">RSVP</span>
+            <span>by Dec 15th, 2026</span>
+          </span>
+        </a>
+        <p class="rsvp-hint">Click on RSVP to fill up the form</p>
+        <form class="rsvp-form" id="rsvp-form">
+          <label>Your name <input name="name" required autocomplete="name" /></label>
+          <label>Number of guests <input name="guests" type="number" min="1" value="1" required /></label>
+          <label>A note <textarea name="note" rows="3"></textarea></label>
+          <button type="submit">Send RSVP</button>
+          <p class="rsvp-thanks" hidden>Thank you. Your reply is saved on this device.</p>
+        </form>
         <div class="rsvp-art">
           <img class="breath" src="/art/breath.png" alt="" />
-          <img class="phone" src="/art/telephone.png" alt="" />
           <img class="stripes" src="/art/stripes.png" alt="" />
           <img class="breath" src="/art/breath.png" alt="" />
         </div>
       </footer>
+
+      <section class="band faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Know before you go</h2>
+        <dl>
+          <div>
+            <dt>When</dt>
+            <dd>25 and 26 January 2027, in Kolkata.</dd>
+          </div>
+          <div>
+            <dt>Where</dt>
+            <dd>NKDA, New Town. Haldi and sangeet on the lawn. Both weddings on the rooftop and in the banquet.</dd>
+          </div>
+          <div>
+            <dt>The ceremonies</dt>
+            <dd>Two celebrations: Maharashtrian and Bengali.</dd>
+          </div>
+          <div>
+            <dt>RSVP</dt>
+            <dd>Please reply by 15 December 2026.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="band faq-more" aria-labelledby="faq-more-title">
+        <h2 id="faq-more-title">FAQ</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Where will the celebrations take place?</summary>
+            <p>Both days of celebrations will take place at the NKDA Community Centre, New Town, Kolkata, in Action Area 1, right next to Biswa Bangla Gate. The venue remains the same for both days, but the celebrations will take place in different spaces. Day 1 will be on the lawn, while Day 2 will take place in the banquet hall and rooftop. Please note that the entrances for the two days are different, so do check the event details before you arrive!</p>
+          </details>
+          <details>
+            <summary>Is there a Kolkata itinerary I can refer to while planning my trip?</summary>
+            <p>Download Companion Guide. We've put together a little Kolkata travel guide for you to download, complete with a suggested itinerary, local experiences, and food recommendations. This should help you plan your trip before you arrive. Once you're here, we'll also share a more detailed guide to help you make the most of your time in the city!</p>
+          </details>
+          <details>
+            <summary>What should I wear to each event?</summary>
+            <p>We've put together an attire guide with dress codes and inspiration for each celebration. Head to the <a href="#attire">Attire section</a> for all the details.</p>
+          </details>
+          <details>
+            <summary>Will vegetarian food options be available at all the celebrations?</summary>
+            <p>Absolutely! Keeping in mind that many of our guests travelling for the celebrations prefer vegetarian food, the first three events, Haldi, Sangeet, and the Marathi wedding, will feature exclusively vegetarian menus. For the Bengali wedding on the evening of Day 2, we’ll have a spread of both vegetarian and non-vegetarian dishes, in keeping with Bengali wedding traditions. The two sections will be kept separate, so our vegetarian guests can enjoy their meals comfortably, with the reassurance that vegetarian and non-vegetarian dishes will be served separately.</p>
+          </details>
+          <details>
+            <summary>How will I know when the events are happening and where I need to be?</summary>
+            <p>We'll have a dedicated WhatsApp group where we'll share all the important updates, including event timings, schedules, and other details, so you have everything you need at your fingertips. Keep an eye on the group for updates as the celebrations get closer!</p>
+          </details>
+          <details>
+            <summary>Do I need to attend all four events (2 days)?</summary>
+            <p>We'd love to have you join us for all four celebrations! You can find the event-wise schedule in the <a href="#schedule">Events section</a> to plan your time with us. But of course, we understand that everyone's schedule is different, so please join us for whichever celebrations you can.</p>
+          </details>
+          <details>
+            <summary>Is there anything I should know about the wedding traditions?</summary>
+            <p>We're bringing together two beautiful cultures, Marathi and Bengali, for our wedding celebrations! Our <a href="#ceremonies">Ceremonies section</a> offers a little glimpse into the rituals and what to expect. But don't worry about knowing all the traditions. We’d just love for you to be there, enjoy the celebrations, and witness the coming together of two families.</p>
+          </details>
+          <details>
+            <summary>Is there anything I should bring along?</summary>
+            <p>Just bring yourself, your festive spirit, and your appetite! If you're travelling to Kolkata, our Companion Guide will help you plan your trip and make the most of your stay.</p>
+          </details>
+          <details>
+            <summary>What if I'd like to try something beyond the wedding menu?</summary>
+            <p>Kolkata has far too much delicious food to limit yourself to just the wedding spread! Head to our Companion Guide for a curated list of must-try local dishes and recommendations from some of Kolkata’s most iconic eateries. From beloved Bengali delicacies to the city’s famous street food, there’s plenty to savour beyond the celebrations!</p>
+          </details>
+          <details>
+            <summary>Do I have to stay at the accommodation arranged for me?</summary>
+            <p>Not at all! We’ll be arranging accommodation for the nights of January 25 and 26, 2027, based on your RSVP, to make your stay as convenient as possible. However, you’re absolutely welcome to make your own arrangements if you’d prefer to stay elsewhere. Please feel free to choose whatever works best for you. We’d just be happy to have you with us for the celebrations! If you decide to arrange your own accommodation, simply let us know when you <a href="#rsvp-form">RSVP</a>.</p>
+          </details>
+          <details>
+            <summary>Who can I contact if I need help?</summary>
+            <p>If you have any questions or need assistance with the arrangements, please feel free to reach out to:</p>
+            <ul>
+              <li>Debadrita (Biyas): <a href="tel:+918240878509">+91 8240878509</a></li>
+              <li>Akshay: <a href="tel:+919619375391">+91 96193 75391</a></li>
+            </ul>
+            <p>We're just a call or message away. Don't hesitate to reach out!</p>
+          </details>
+        </div>
+      </section>
+      </div>
     </div>
+      </section>
+    </article>
     <script>
       import '../scripts/letter.js';
     </script>
