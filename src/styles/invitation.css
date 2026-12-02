@@ -1036,16 +1036,6 @@
   background: #f6f0e6;
 }
 
-.rsvp-art {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 0.4rem;
-}
-
-.rsvp-art .breath { width: 72px; }
-.rsvp-art .stripes { width: min(280px, 54%); }
-
 @media (min-width: 720px) {
   .knot { grid-template-columns: 1.1fr 0.9fr; align-items: center; }
 }
