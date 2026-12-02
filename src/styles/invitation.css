@@ -246,11 +246,23 @@
 .fold-right path,
 .fold-bottom path,
 .fold-top path {
-  fill: #f6f0e6;
-  stroke: #7a2430;
-  stroke-width: 1.4;
   stroke-linejoin: round;
 }
+
+.env-back path { fill: #f6f0e6; stroke: #7a2430; stroke-width: 1.4; }
+.fold-left path,
+.fold-right path,
+.fold-bottom path,
+.fold-top path {
+  stroke: #ebcd91;
+  stroke-width: 0.8px;
+  vector-effect: non-scaling-stroke;
+}
+.fold-left path { fill: url("#paper-left"); }
+.fold-right path { fill: url("#paper-right"); }
+.fold-bottom path { fill: url("#paper-bottom"); }
+.fold-top-front path { fill: url("#paper-top"); }
+.fold-top-back path { fill: url("#paper-top-back"); }
 
 .fold-top-front,
 .fold-top-back {
@@ -694,21 +706,27 @@
 }
 
 .note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  gap: 0.45rem;
   background: #f7f1e4 url("/art/torn.png") center/cover;
   padding: 0.85rem 0.55rem 0.95rem;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
 }
 
 .note h3 {
-  margin: 0 0 0.3rem;
+  margin: 0;
   font-family: "Great Vibes", cursive;
   font-size: 1.45rem;
   font-weight: 400;
+  line-height: 1.15;
   color: #8a3a32;
 }
 
 .note p {
-  margin: 0 auto 0.55rem;
+  margin: 0;
   max-width: 16rem;
   font-size: 0.72rem;
   line-height: 1.4;
@@ -744,6 +762,11 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-align: center;
+}
+
+.note a {
+  width: 75%;
+  margin-top: auto;
 }
 
 .schedule {

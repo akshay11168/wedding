@@ -81,21 +81,45 @@ if (site.defaultView === 'photos') {
         </div>
         <div class="fold-left" aria-hidden="true">
           <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+            <defs>
+              <pattern id="paper-left" patternUnits="userSpaceOnUse" width="200" height="100">
+                <rect width="200" height="100" fill="#f6f0e6" />
+                <image href="/art/paper.jpg" width="200" height="100" preserveAspectRatio="xMidYMid slice" />
+              </pattern>
+            </defs>
             <path d="M0 12 L0 88 Q0 100 12 100 L188 100 Q200 100 189.27 94.63 L10.73 5.37 Q0 0 0 12 Z" />
           </svg>
         </div>
         <div class="fold-right" aria-hidden="true">
           <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+            <defs>
+              <pattern id="paper-right" patternUnits="userSpaceOnUse" width="200" height="100">
+                <rect width="200" height="100" fill="#f6f0e6" />
+                <image href="/art/paper.jpg" width="200" height="100" preserveAspectRatio="xMidYMid slice" />
+              </pattern>
+            </defs>
             <path d="M200 12 L200 88 Q200 100 188 100 L12 100 Q0 100 10.73 94.63 L189.27 5.37 Q200 0 200 12 Z" />
           </svg>
         </div>
         <div class="fold-bottom" aria-hidden="true">
           <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+            <defs>
+              <pattern id="paper-bottom" patternUnits="userSpaceOnUse" width="200" height="100">
+                <rect width="200" height="100" fill="#f6f0e6" />
+                <image href="/art/paper.jpg" width="200" height="100" preserveAspectRatio="xMidYMid slice" />
+              </pattern>
+            </defs>
             <path d="M12 100 L188 100 Q200 100 189.71 93.83 L110.29 46.17 Q100 40 89.71 46.17 L10.29 93.83 Q0 100 12 100 Z" />
           </svg>
         </div>
         <button class="fold-top" type="button" aria-expanded="false" aria-label="Envelope flap">
           <svg class="fold-top-front" viewBox="0 0 200 50" preserveAspectRatio="none">
+            <defs>
+              <pattern id="paper-top" patternUnits="userSpaceOnUse" width="200" height="50">
+                <rect width="200" height="50" fill="#f6f0e6" />
+                <image href="/art/paper.jpg" width="200" height="50" preserveAspectRatio="xMidYMid slice" />
+              </pattern>
+            </defs>
             <path d="M12 0 L188 0 Q200 0 189.27 5.37 L110.73 44.63 Q100 50 89.27 44.63 L10.73 5.37 Q0 0 12 0 Z" />
           </svg>
           <span class="tap">Tap to Open</span>
@@ -104,6 +128,12 @@ if (site.defaultView === 'photos') {
             <span class="monogram" aria-hidden="true">DA</span>
           </span>
           <svg class="fold-top-back" viewBox="0 0 200 50" preserveAspectRatio="none">
+            <defs>
+              <pattern id="paper-top-back" patternUnits="userSpaceOnUse" width="200" height="50">
+                <rect width="200" height="50" fill="#f6f0e6" />
+                <image href="/art/paper.jpg" width="200" height="50" preserveAspectRatio="xMidYMid slice" />
+              </pattern>
+            </defs>
             <path d="M12 50 L188 50 Q200 50 189.27 44.63 L110.73 5.37 Q100 0 89.27 5.37 L10.73 44.63 Q0 50 12 50 Z" />
           </svg>
         </button>
