@@ -753,16 +753,20 @@
   padding: 0.4em 0.85em;
   border: 1px solid rgba(255, 250, 246, 0.85);
   border-radius: 999px;
-  background: #f4ecdf;
-  color: #3a241c;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: #fffaf6;
   font-family: "Poppins", sans-serif;
   font-size: 2.05cqi;
   line-height: 1;
 }
 
-.sched-handy::after {
-  content: "↓";
-  margin-left: 0.4em;
+.sched-handy img {
+  display: block;
+  width: 1.05em;
+  height: 1.05em;
 }
 
 .sched-date {
@@ -908,6 +912,23 @@
 .page-five .page-section {
   aspect-ratio: 3375 / 2398;
   height: auto;
+}
+
+.rsvp-pillar {
+  position: absolute;
+  z-index: 2;
+  top: 18%;
+  left: 17.5%;
+  width: 66%;
+  height: 82%;
+  background: transparent;
+  color: transparent;
+  font-size: 0;
+}
+
+.rsvp-pillar:focus-visible {
+  outline: 2px solid #f6efe6;
+  outline-offset: 4px;
 }
 
 .page-six {
