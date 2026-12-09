@@ -934,7 +934,7 @@
 
 .page-six {
   background-color: #fcf1e0;
-  background-image: url("/art/2nd-page-background-6-section.png");
+  background-image: url("/page-2/section-6/2nd-page-background-6-section.png");
   background-repeat: repeat-y;
   background-position: top center;
   background-size: 100% auto;
@@ -1352,7 +1352,7 @@
 .nitty {
   position: relative;
   overflow: hidden;
-  background: #f6f0e6 url("/art/paper.jpg") center/cover;
+  background: #f6f0e6 url("/page-1/section-2/paper.jpg") center/cover;
   padding: 1.6rem 0.85rem 1.8rem;
   text-align: center;
 }
@@ -1385,7 +1385,7 @@
   align-items: center;
   height: 100%;
   gap: 0.45rem;
-  background: #f7f1e4 url("/art/torn.png") center/cover;
+  background: #f7f1e4 url("/page-2/section-2/torn.png") center/cover;
   padding: 0.85rem 0.55rem 0.95rem;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
 }
@@ -1512,7 +1512,7 @@
 }
 
 .gift {
-  background: #f6f0e6 url("/art/paper.jpg") center/cover;
+  background: #f6f0e6 url("/page-1/section-2/paper.jpg") center/cover;
   text-align: center;
   padding: 2.2rem 1.1rem 1.4rem;
 }
@@ -1558,7 +1558,7 @@
 }
 
 .faq {
-  background: #f6f0e6 url("/art/paper.jpg") center/cover;
+  background: #f6f0e6 url("/page-1/section-2/paper.jpg") center/cover;
   padding: 2rem 1.1rem;
 }
 
