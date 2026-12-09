@@ -1,7 +1,16 @@
 ---
 import { site } from '../config';
 import '../styles/site.css';
+import '../styles/fonts.css';
 import '../styles/invitation.css';
+
+const reelFrames = [
+  '/art/reel_images/wedding.png',
+  '/art/reel_images/dance.png',
+  '/art/reel_images/run.png',
+  '/art/reel_images/couple-red.png',
+  '/art/reel_images/car.png',
+];
 
 if (site.defaultView === 'photos') {
   return Astro.redirect('/photos');
@@ -23,8 +32,8 @@ if (site.defaultView === 'photos') {
         <img class="corner corner-tl" src="/art/red-flowers.png" alt="" />
         <img class="corner corner-tr" src="/art/orchids.png" alt="" />
         <p class="cover-links">
-          <a href="#schedule">Get Event Details</a>
-          <a href="#attire">Get Dress Code</a>
+          <a href="#letter-view">Get Event Details</a>
+          <a href="#letter-view">Get Dress Code</a>
         </p>
         <h1 class="names">Debadrita <span>&amp;</span> Akshay</h1>
         <figure class="polaroid">
@@ -138,217 +147,129 @@ if (site.defaultView === 'photos') {
           </svg>
         </button>
         <div class="letter-view" id="letter-view" tabindex="-1">
-      <div class="letter-sheet">
-      <section class="band knot">
-        <div class="knot-copy">
-          <h2>We're tying the knot!</h2>
-          <p class="when-line">Kolkata, January 25th &amp; 26th, 2027</p>
-          <p>A new chapter, a shared dream, and a lifetime of choosing each other awaits, and we'd love for you to be part of this beautiful milestone in our lives.</p>
-          <p>Join us in Kolkata for two special wedding ceremonies as we celebrate our Bengali and Maharashtrian roots, honour the traditions that make us who we are, and begin our forever surrounded by the love and blessings of our family and friends.</p>
-        </div>
-        <div class="knot-photos">
-          <img class="sprig" src="/art/wildflowers.png" alt="" />
-          <figure class="shot shot-bridge">
-            <img src="/art/photo-bridge.jpg" alt="Howrah Bridge at sunset" />
-          </figure>
-          <figure class="shot shot-victoria">
-            <img src="/art/photo-victoria.jpg" alt="Victoria Memorial, Kolkata" />
-          </figure>
-          <div class="shot-card">
-            <p class="card-date">January 25th &amp; 26th, 2027</p>
-            <p>NKDA, New Town, Kolkata</p>
+          <div class="page-frame">
+            <img class="page-section" src="/art/2nd-page-background-1-2-section.png" width="3375" height="6000" alt="" />
+            <section class="sec-one">
+              <h2 class="part part-title">We're tying the knot!</h2>
+              <p class="part part-date">Kolkata, January 25th &amp; 26th, 2027</p>
+              <p class="part part-lead">A new chapter, a shared dream, and a lifetime of choosing each other awaits, and we'd love for you to be part of this beautiful milestone in our lives.</p>
+              <p class="part part-join">Join us in Kolkata for two special wedding ceremonies as we celebrate our Bengali and Maharashtrian roots, honour the traditions that make us who we are, and begin our forever surrounded by the love and blessings of our family and friends.</p>
+            </section>
           </div>
-          <div class="shot-envelope">
-            <img src="/art/envelope-open.png" alt="" />
-            <p>With All Our Love,<br />We Invite You</p>
+          <div class="page-frame" id="events">
+            <img class="page-section" src="/art/2nd-page-background-3-4-section.png" width="3375" height="6000" alt="" />
+            <h2 class="sched-line">
+              <span class="sched-script">Schedule</span>
+              <span class="sched-of">Of The</span>
+              <span class="sched-events">Events</span>
+            </h2>
+            <p class="sched-handy">Keep the Schedule Handy</p>
+            <p class="sched-date">Kolkata,<br>January 25<sup>th</sup> &amp;<br>26<sup>th</sup>, 2027</p>
+            <div class="events">
+              <article class="ev ev-1">
+                <p class="meta">Jan 25th, Morning, Kolkata • NKDA, Lawn</p>
+                <h3><span class="slot">Day 1, 12:00 PM Onwards</span> | <span class="name caps">Haldi Hues</span></h3>
+                <p class="blurb">A sunny morning of yellow hues and happy smiles, starting with welcome drinks, joyful Haldi festivities, and a hearty Bengali-style lunch.</p>
+              </article>
+              <article class="ev ev-2">
+                <p class="meta">Jan 25th, Evening, Kolkata • NKDA, Lawn</p>
+                <h3><span class="slot">Day 1, 06:00 PM Onwards</span> | <span class="name">Sangeet Soirée</span></h3>
+                <p class="blurb">An evening under the stars, filled with music, dancing, and endless fun, with snacks, refreshments, and dinner to keep the celebrations going.</p>
+              </article>
+              <article class="ev ev-3">
+                <p class="meta">Jan 26th, Morning, Kolkata • NKDA, Rooftop &amp; Banquet</p>
+                <h3><span class="slot">Day 2, 10:00 AM Onwards</span> | <span class="name">Maharashtrian Wedding</span></h3>
+                <p class="blurb">A beautiful morning beginning with breakfast, followed by Maharashtrian wedding traditions, blessings, and an intimate lunch as we begin our forever.</p>
+              </article>
+              <article class="ev ev-4">
+                <p class="meta">Jan 26th, Evening, Kolkata • NKDA, Rooftop &amp; Banquet</p>
+                <h3><span class="slot">Day 2, 06:00 PM Onwards</span> | <span class="name">Bengali Wedding</span></h3>
+                <p class="blurb">An evening of Bengali wedding traditions, with a spread of delicious bites, a festive dinner, and all our favourite people gathered to celebrate our forever.</p>
+              </article>
+            </div>
+            <section class="sec-four">
+              <h2 class="presence">
+                <span class="presence-your">Your</span>
+                <span class="presence-word">Presence</span>
+              </h2>
+              <p class="gift-line">
+                <span class="gift-is">Is The</span>
+                <span class="gift-greatest">Greatest Gift</span>
+                <span class="gift-all">Of All...</span>
+              </p>
+              <p class="gift-body">The best part of our celebration is having our favourite people by our side. We're dreaming of two days filled with warm hugs, familiar faces, heartfelt moments, and the kind of joy that comes from being surrounded by those closest to us. And of course, it wouldn't be the same without you!</p>
+              <p class="gift-rsvp">Help us make these moments extra special by confirming your RSVP and letting us know who's joining the celebrations. We can't wait to share this little, love-filled chapter with you!</p>
+            </section>
+            <div class="reel" aria-hidden="true">
+              <div class="reel-track">
+                {[...reelFrames, ...reelFrames].map((src) => (
+                  <div class="reel-frame">
+                    <img src={src} alt="" />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <figure class="shot shot-hands">
-            <img src="/art/photo-hands.jpg" alt="Hands with wedding jewelry" />
-          </figure>
-          <img class="shot-butterfly" src="/art/butterfly.png" alt="" />
-          <img class="shot-stamp" src="/art/postage.png" alt="" />
-          <img class="shot-taxi" src="/art/taxi.png" alt="" />
-          <img class="shot-tickets" src="/art/tickets.png" alt="" />
-        </div>
-      </section>
-
-      <section class="band nitty" aria-labelledby="nitty-title">
-        <h2 id="nitty-title">The <em>Nitty Gritty</em> Of It All...</h2>
-        <div class="note-row">
-          <article class="note" id="ceremonies">
-            <h3>Ceremonies</h3>
-            <p>We're saying “I do” twice! Come celebrate with us as we honour both our Maharashtrian and Bengali wedding traditions.</p>
-            <a href="#schedule">Explore Event Schedule</a>
-          </article>
-          <article class="note" id="attire">
-            <h3>Attire</h3>
-            <p>Wondering what to wear? Explore our detailed dress code and find the perfect look for each celebration!</p>
-            <a href="#attire">View Dress Code Guide</a>
-          </article>
-          <article class="note">
-            <h3>Location</h3>
-            <p>Find the venue and directions to join us in the City of Joy.</p>
-            <p class="place">NKDA, New Town, Kolkata</p>
-            <a href="https://maps.app.goo.gl/xfpwzpoB1S2xQ8eL9" target="_blank" rel="noopener noreferrer">Find Location On Map</a>
-          </article>
-          <article class="note">
-            <h3>FAQs</h3>
-            <p>Have questions? Find answers to a few things you might want to know before the big day.</p>
-            <a href="#faq">Know Before You Go</a>
-          </article>
-        </div>
-        <img class="nitty-butterfly" src="/art/butterfly.png" alt="" />
-        <img class="nitty-camera" src="/art/camera.png" alt="" />
-        <img class="nitty-lantern" src="/art/lantern.png" alt="" />
-        <img class="nitty-blossom" src="/art/blossom.png" alt="" />
-      </section>
-
-      <section class="band schedule" id="schedule" aria-labelledby="schedule-title">
-        <div class="schedule-intro">
-          <h2 id="schedule-title"><em>Schedule</em> Of The Events</h2>
-          <a class="handy" href="#schedule">Keep the Schedule Handy</a>
-          <img src="/art/lantern.png" alt="" width="90" />
-          <p class="when">Kolkata,<br />January 25th &amp; 26th, 2027</p>
-        </div>
-        <div class="schedule-list">
-          <article>
-            <p class="meta">Jan 25th, Morning, Kolkata · NKDA, Lawn</p>
-            <h3>Day 1, 12:00 PM Onwards | Haldi Hues</h3>
-            <p>A sunny morning of yellow hues and happy smiles, starting with welcome drinks, joyful Haldi festivities, and a hearty Bengali-style lunch.</p>
-          </article>
-          <article>
-            <p class="meta">Jan 25th, Evening, Kolkata · NKDA, Lawn</p>
-            <h3>Day 1, 06:00 PM Onwards | Sangeet Soirée</h3>
-            <p>An evening under the stars, filled with music, dancing, and endless fun, with snacks, refreshments, and dinner to keep the celebrations going.</p>
-          </article>
-          <article>
-            <p class="meta">Jan 26th, Morning, Kolkata · NKDA, Rooftop &amp; Banquet</p>
-            <h3>Day 2, 10:00 AM Onwards | Maharastrian Wedding</h3>
-            <p>A beautiful morning beginning with breakfast, followed by Maharashtrian wedding traditions, blessings, and an intimate lunch as we begin our forever.</p>
-          </article>
-          <article>
-            <p class="meta">Jan 26th, Evening, Kolkata · NKDA, Rooftop &amp; Banquet</p>
-            <h3>Day 2, 06:00 PM Onwards | Bengali Wedding</h3>
-            <p>An evening of Bengali wedding traditions, with a spread of delicious bites, a festive dinner, and all our favourite people gathered to celebrate our forever.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="band gift">
-        <img class="cameo" src="/art/cameo.png" alt="" />
-        <h2>Your <em>Presence</em> Is The <em>Greatest Gift</em> Of All...</h2>
-        <p>The best part of our celebration is having our favourite people by our side. We're dreaming of two days filled with warm hugs, familiar faces, heartfelt moments, and the kind of joy that comes from being surrounded by those closest to us. And of course, it wouldn't be the same without you!</p>
-        <p>Help us make these moments extra special by confirming your RSVP and letting us know who's joining the celebrations. We can't wait to share this little, love-filled chapter with you!</p>
-        <div class="boats">
-          <img src="/art/boat.png" alt="" />
-          <img src="/art/boat-2.png" alt="" />
-        </div>
-      </section>
-
-      <div class="filmstrip" aria-hidden="true">
-        <img src="/art/dance.png" alt="" />
-        <img src="/art/run.png" alt="" />
-        <img src="/art/couple-red.png" alt="" />
-        <img src="/art/car.png" alt="" />
-      </div>
-
-      <footer class="band rsvp">
-        <p class="hashtag">#SeeYouAtTheAisle</p>
-        <a class="plaque" href="#rsvp-form">
-          <img class="board" src="/art/plaque.png" alt="" />
-          <span class="words">
-            <span class="plaque-title">RSVP</span>
-            <span>by Dec 15th, 2026</span>
-          </span>
-        </a>
-        <p class="rsvp-hint">Click on RSVP to fill up the form</p>
-        <div class="rsvp-form" id="rsvp-form">
-          <iframe
-            src="https://docs.google.com/forms/d/e/1FAIpQLSdNs0x_r_1Jk2pM3s_lmCc1WVLYUd6L9zGuu1C4fCfROC5WXg/viewform?embedded=true"
-            title="RSVP"
-            loading="lazy"
-          >Loading the RSVP form…</iframe>
-        </div>
-      </footer>
-
-      <section class="band faq" id="faq" aria-labelledby="faq-title">
-        <h2 id="faq-title">Know before you go</h2>
-        <dl>
-          <div>
-            <dt>When</dt>
-            <dd>25 and 26 January 2027, in Kolkata.</dd>
+          <div class="page-frame page-five">
+            <img class="page-section" src="/art/2nd-page-background-5-section.png" width="3375" height="2398" alt="" />
           </div>
-          <div>
-            <dt>Where</dt>
-            <dd>NKDA, New Town. Haldi and sangeet on the lawn. Both weddings on the rooftop and in the banquet.</dd>
+          <div class="page-frame page-six">
+            <section class="sec-faq" id="faq" aria-labelledby="faq-title">
+              <h2 id="faq-title" class="faq-heading">FAQ</h2>
+              <div class="faq-items">
+                <details class="faq-item">
+                  <summary>Where will the celebrations take place?</summary>
+                  <p>Both days of celebrations will take place at the NKDA Community Centre, New Town, Kolkata, in Action Area 1, right next to Biswa Bangla Gate. The venue remains the same for both days, but the celebrations will take place in different spaces. Day 1 will be on the lawn, while Day 2 will take place in the banquet hall and rooftop. Please note that the entrances for the two days are different, so do check the event details before you arrive!</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Is there a Kolkata itinerary I can refer to while planning my trip?</summary>
+                  <p><a href="#companion">Download Companion Guide</a>. We've put together a little Kolkata travel guide for you to download, complete with a suggested itinerary, local experiences, and food recommendations. This should help you plan your trip before you arrive. Once you're here, we'll also share a more detailed guide to help you make the most of your time in the city!</p>
+                </details>
+                <details class="faq-item">
+                  <summary>What should I wear to each event?</summary>
+                  <p>We've put together an attire guide with dress codes and inspiration for each celebration. Head to the <a href="#attire">Attire section</a> for all the details.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Will vegetarian food options be available at all the celebrations?</summary>
+                  <p>Absolutely! Keeping in mind that many of our guests travelling for the celebrations prefer vegetarian food, the first three events, Haldi, Sangeet, and the Marathi wedding, will feature exclusively vegetarian menus. For the Bengali wedding on the evening of Day 2, we'll have a spread of both vegetarian and non-vegetarian dishes, in keeping with Bengali wedding traditions. The two sections will be kept separate, so our vegetarian guests can enjoy their meals comfortably, with the reassurance that vegetarian and non-vegetarian dishes will be served separately.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>How will I know when the events are happening and where I need to be?</summary>
+                  <p>We'll have a dedicated WhatsApp group where we'll share all the important updates, including event timings, schedules, and other details, so you have everything you need at your fingertips. Keep an eye on the group for updates as the celebrations get closer!</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Do I need to attend all four events (2 days)?</summary>
+                  <p>We'd love to have you join us for all four celebrations! You can find the event-wise schedule in the <a href="#events">Events section</a> to plan your time with us. But of course, we understand that everyone's schedule is different, so please join us for whichever celebrations you can.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Is there anything I should know about the wedding traditions?</summary>
+                  <p>We're bringing together two beautiful cultures, Marathi and Bengali, for our wedding celebrations! Our <a href="#ceremonies">Ceremonies section</a> offers a little glimpse into the rituals and what to expect. But don't worry about knowing all the traditions. We'd just love for you to be there, enjoy the celebrations, and witness the coming together of two families.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Is there anything I should bring along?</summary>
+                  <p>Just bring yourself, your festive spirit, and your appetite! If you're travelling to Kolkata, our <a href="#companion">Companion Guide</a> will help you plan your trip and make the most of your stay.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>What if I'd like to try something beyond the wedding menu?</summary>
+                  <p>Kolkata has far too much delicious food to limit yourself to just the wedding spread! Head to our <a href="#companion">Companion Guide</a> for a curated list of must-try local dishes and recommendations from some of Kolkata's most iconic eateries. From beloved Bengali delicacies to the city's famous street food, there's plenty to savour beyond the celebrations!</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Do I have to stay at the accommodation arranged for me?</summary>
+                  <p>Not at all! We'll be arranging accommodation for the nights of January 25 and 26, 2027, based on your RSVP, to make your stay as convenient as possible. However, you're absolutely welcome to make your own arrangements if you'd prefer to stay elsewhere. Please feel free to choose whatever works best for you. We'd just be happy to have you with us for the celebrations! If you decide to arrange your own accommodation, simply let us know when you RSVP.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Who can I contact if I need help?</summary>
+                  <p>If you have any questions or need assistance with the arrangements, please feel free to reach out to:</p>
+                  <ul>
+                    <li>Debadrita (Biyas): <a href="tel:+918240878509">+91 8240878509</a></li>
+                    <li>Akshay: <a href="tel:+919619375391">+91 96193 75391</a></li>
+                  </ul>
+                  <p>We're just a call or message away. Don't hesitate to reach out!</p>
+                </details>
+              </div>
+            </section>
           </div>
-          <div>
-            <dt>The ceremonies</dt>
-            <dd>Two celebrations: Maharashtrian and Bengali.</dd>
-          </div>
-          <div>
-            <dt>RSVP</dt>
-            <dd>Please reply by 15 December 2026.</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section class="band faq-more" aria-labelledby="faq-more-title">
-        <h2 id="faq-more-title">FAQ</h2>
-        <div class="faq-list">
-          <details>
-            <summary>Where will the celebrations take place?</summary>
-            <p>Both days of celebrations will take place at the NKDA Community Centre, New Town, Kolkata, in Action Area 1, right next to Biswa Bangla Gate. The venue remains the same for both days, but the celebrations will take place in different spaces. Day 1 will be on the lawn, while Day 2 will take place in the banquet hall and rooftop. Please note that the entrances for the two days are different, so do check the event details before you arrive!</p>
-          </details>
-          <details>
-            <summary>Is there a Kolkata itinerary I can refer to while planning my trip?</summary>
-            <p>Download Companion Guide. We've put together a little Kolkata travel guide for you to download, complete with a suggested itinerary, local experiences, and food recommendations. This should help you plan your trip before you arrive. Once you're here, we'll also share a more detailed guide to help you make the most of your time in the city!</p>
-          </details>
-          <details>
-            <summary>What should I wear to each event?</summary>
-            <p>We've put together an attire guide with dress codes and inspiration for each celebration. Head to the <a href="#attire">Attire section</a> for all the details.</p>
-          </details>
-          <details>
-            <summary>Will vegetarian food options be available at all the celebrations?</summary>
-            <p>Absolutely! Keeping in mind that many of our guests travelling for the celebrations prefer vegetarian food, the first three events, Haldi, Sangeet, and the Marathi wedding, will feature exclusively vegetarian menus. For the Bengali wedding on the evening of Day 2, we’ll have a spread of both vegetarian and non-vegetarian dishes, in keeping with Bengali wedding traditions. The two sections will be kept separate, so our vegetarian guests can enjoy their meals comfortably, with the reassurance that vegetarian and non-vegetarian dishes will be served separately.</p>
-          </details>
-          <details>
-            <summary>How will I know when the events are happening and where I need to be?</summary>
-            <p>We'll have a dedicated WhatsApp group where we'll share all the important updates, including event timings, schedules, and other details, so you have everything you need at your fingertips. Keep an eye on the group for updates as the celebrations get closer!</p>
-          </details>
-          <details>
-            <summary>Do I need to attend all four events (2 days)?</summary>
-            <p>We'd love to have you join us for all four celebrations! You can find the event-wise schedule in the <a href="#schedule">Events section</a> to plan your time with us. But of course, we understand that everyone's schedule is different, so please join us for whichever celebrations you can.</p>
-          </details>
-          <details>
-            <summary>Is there anything I should know about the wedding traditions?</summary>
-            <p>We're bringing together two beautiful cultures, Marathi and Bengali, for our wedding celebrations! Our <a href="#ceremonies">Ceremonies section</a> offers a little glimpse into the rituals and what to expect. But don't worry about knowing all the traditions. We’d just love for you to be there, enjoy the celebrations, and witness the coming together of two families.</p>
-          </details>
-          <details>
-            <summary>Is there anything I should bring along?</summary>
-            <p>Just bring yourself, your festive spirit, and your appetite! If you're travelling to Kolkata, our Companion Guide will help you plan your trip and make the most of your stay.</p>
-          </details>
-          <details>
-            <summary>What if I'd like to try something beyond the wedding menu?</summary>
-            <p>Kolkata has far too much delicious food to limit yourself to just the wedding spread! Head to our Companion Guide for a curated list of must-try local dishes and recommendations from some of Kolkata’s most iconic eateries. From beloved Bengali delicacies to the city’s famous street food, there’s plenty to savour beyond the celebrations!</p>
-          </details>
-          <details>
-            <summary>Do I have to stay at the accommodation arranged for me?</summary>
-            <p>Not at all! We’ll be arranging accommodation for the nights of January 25 and 26, 2027, based on your RSVP, to make your stay as convenient as possible. However, you’re absolutely welcome to make your own arrangements if you’d prefer to stay elsewhere. Please feel free to choose whatever works best for you. We’d just be happy to have you with us for the celebrations! If you decide to arrange your own accommodation, simply let us know when you <a href="#rsvp-form">RSVP</a>.</p>
-          </details>
-          <details>
-            <summary>Who can I contact if I need help?</summary>
-            <p>If you have any questions or need assistance with the arrangements, please feel free to reach out to:</p>
-            <ul>
-              <li>Debadrita (Biyas): <a href="tel:+918240878509">+91 8240878509</a></li>
-              <li>Akshay: <a href="tel:+919619375391">+91 96193 75391</a></li>
-            </ul>
-            <p>We're just a call or message away. Don't hesitate to reach out!</p>
-          </details>
         </div>
-      </section>
-      </div>
-    </div>
       </section>
     </article>
     <script>
