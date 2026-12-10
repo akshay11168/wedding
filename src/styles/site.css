@@ -1,6 +1,8 @@
+@import "./fonts.css";
+
 :root {
   color: #3a241c;
-  font-family: "Outfit", "Segoe UI", sans-serif;
+  font-family: "Poppins", "Segoe UI", sans-serif;
   background: #f3ead8;
 }
 
@@ -53,7 +55,7 @@ img {
 }
 
 .photos-page h1 {
-  font-family: "Great Vibes", cursive;
+  font-family: "Nickainley", cursive;
   font-size: 4rem;
   font-weight: 400;
   margin: 0 0 0.5rem;

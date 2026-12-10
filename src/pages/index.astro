@@ -1,7 +1,6 @@
 ---
 import { site } from '../config';
 import '../styles/site.css';
-import '../styles/fonts.css';
 import '../styles/invitation.css';
 
 const reelFrames = [
@@ -22,62 +21,55 @@ if (site.defaultView === 'photos') {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Debadrita & Akshay</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Outfit:wght@400;500&display=swap" rel="stylesheet" />
   </head>
   <body class="invite-body">
     <article class="invite">
       <header class="cover">
-        <img class="corner corner-tl" src="/page-1/section-1/red-flowers.png" alt="" />
-        <img class="corner corner-tr" src="/page-1/section-1/orchids.png" alt="" />
+        <img class="flourish flourish-tl" src="/page-1/section-1/red-flower-on-black-top-left-section.png" alt="" />
+        <img class="flourish flourish-orchid-tl" src="/page-1/section-1/orchids-right.png" alt="" />
+        <img class="flourish flourish-tr" src="/page-1/section-1/orchids-right.png" alt="" />
+        <img class="flourish flourish-name" src="/page-1/section-1/flower-top-section.png" alt="" />
+        <img class="flourish flourish-mid" src="/page-1/section-1/flower-left-mid-section-top-right.png" alt="" />
         <p class="cover-links">
           <a href="#letter-view">Get Event Details</a>
           <a href="#letter-view">Get Dress Code</a>
         </p>
-        <h1 class="names">Debadrita <span>&amp;</span> Akshay</h1>
+        <h1 class="names"><span class="name">Debadrita</span> <span class="amp">&amp;</span> <span class="name">Akshay</span></h1>
         <figure class="polaroid">
-          <img class="sticker dried" src="/page-1/section-1/dried.png" alt="" />
-          <img class="sticker heart-seal" src="/page-1/section-1/seal-heart.png" alt="" />
-          <img src="/page-1/section-1/photo-boat.jpg" alt="Debadrita and Akshay on a boat at sunset" />
-          <img class="sticker butterfly" src="/page-1/section-1/butterfly.png" alt="" />
+          <img src="/page-1/section-1/our-photo.png" alt="Debadrita and Akshay on a boat at sunset" />
+          <img class="sticker rose" src="/page-1/section-1/flower-newspaper-rose.png" alt="" />
+          <img class="sticker heart-seal" src="/page-1/section-1/heart-stamp.png" alt="" />
+          <img class="sticker butterfly" src="/page-1/section-1/butterfly-page1.png" alt="" />
         </figure>
         <p class="married">are getting married</p>
         <p class="date">Kolkata, January 26th, 2027</p>
         <div class="east">
-          <div>
-            <h2>From <em>East to West</em> ...</h2>
-            <p>Our Stories Found Each Other</p>
+          <h2 class="east-title">
+            <span class="plain from">From</span>
+            <span class="script">East</span>
+            <span class="plain to">to</span>
+            <span class="script">West</span><span class="plain dots">...</span>
+          </h2>
+          <p class="east-line">Our Stories Found Each Other</p>
+          <div class="east-row">
+            <figure class="mirror mirror-left">
+              <img src="/page-1/section-1/mirror-left.png" alt="" />
+              <figcaption>Somewhere<br />it started...</figcaption>
+            </figure>
+            <div class="heart" aria-hidden="true">
+              <img class="heart-left" src="/page-1/section-1/heart-left.png" alt="" />
+              <img class="heart-right" src="/page-1/section-1/heart-right.png" alt="" />
+            </div>
+            <figure class="mirror mirror-right">
+              <img src="/page-1/section-1/mirror-right.png" alt="" />
+              <figcaption>Somewhere<br />it led...</figcaption>
+            </figure>
           </div>
-          <img class="map-heart" src="/page-1/section-1/heart.png" alt="" />
         </div>
         <div class="skyline" aria-hidden="true">
-          <svg class="skyline-svg" viewBox="0 0 720 150" preserveAspectRatio="none">
-            <rect y="128" width="720" height="22" fill="#6f8f3a" />
-            <rect y="132" width="720" height="4" fill="#d2b15a" />
-            <g fill="#f2d15a">
-              <rect x="18" y="78" width="36" height="52" />
-              <rect x="28" y="62" width="14" height="18" />
-            </g>
-            <rect x="62" y="48" width="28" height="82" fill="#e23b3b" />
-            <rect x="96" y="70" width="46" height="60" fill="#2f6f8f" />
-            <polygon points="150,128 168,40 186,128" fill="#f0c14a" />
-            <rect x="196" y="58" width="54" height="72" fill="#7a2430" />
-            <rect x="258" y="86" width="40" height="44" fill="#e7b23a" />
-            <path d="M310 128 V96 H390 V128" fill="none" stroke="#7a2430" stroke-width="6" />
-            <path d="M300 96 H400 L370 78 H330 Z" fill="#8d2c32" />
-            <rect x="408" y="44" width="22" height="86" fill="#d4a017" />
-            <rect x="436" y="66" width="48" height="64" fill="#1f6b45" />
-            <rect x="492" y="80" width="34" height="50" fill="#e07a3d" />
-            <polygon points="540,128 558,36 576,128" fill="#f4d35a" />
-            <rect x="586" y="72" width="42" height="58" fill="#2f4f6f" />
-            <rect x="636" y="54" width="26" height="76" fill="#c0392b" />
-            <rect x="668" y="88" width="36" height="42" fill="#f0c14a" />
-            <circle cx="40" cy="96" r="22" fill="#2f6b3a" />
-            <rect x="36" y="108" width="8" height="22" fill="#6b4423" />
-            <circle cx="688" cy="92" r="24" fill="#3d7a45" />
-            <rect x="684" y="106" width="8" height="24" fill="#6b4423" />
-          </svg>
+          <img class="sky-city" src="/page-1/section-1/skyline.png" alt="" />
+          <img class="sky-blossom" src="/page-1/section-1/blossom.png" alt="" />
+          <img class="sky-tree" src="/page-1/section-1/tree.png" alt="" />
           <img class="sky-van" src="/page-1/section-1/van.png" alt="" />
         </div>
       </header>

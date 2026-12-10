@@ -56,7 +56,6 @@ The pieces used on the page are copied into `public/art`, one file per picture. 
 
 - The script lettering for the names, “are getting married”, and the section titles. The page sets those words in a font for now.
 - The wax seal with the letters D and A. The page uses the blank round seal and sets the letters on top.
-- The Kolkata skyline strip that sits under “From east to west”.
 - A separate envelope flap. The open motion uses the closed envelope, the red lining, and a page zoom.
 - The line drawing of a telescope, and the swing picture from the film strip.
 - The small airmail envelope in the events band.
