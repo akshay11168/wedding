@@ -661,57 +661,69 @@
 }
 
 .nitty-card,
-.knot-butterfly {
+.nitty-map {
   position: absolute;
-}
-
-.nitty-card {
   display: block;
   pointer-events: auto;
 }
 
-.nitty-card img {
+.nitty-card img,
+.nitty-map img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.knot-butterfly {
-  display: block;
-  width: 11.2%;
-  height: auto;
-  top: 78.05%;
-  left: 57.9%;
-  z-index: 1;
-  pointer-events: none;
+.nitty-card img {
+  filter: drop-shadow(0 8px 10px rgba(40, 24, 16, 0.14));
 }
 
-.nitty-attire {
-  width: 35%;
-  top: 60.2%;
-  left: 1.5%;
-  z-index: 2;
-}
-
-.nitty-location {
-  width: 27%;
-  top: 59.2%;
-  left: 40%;
+.nitty-dress {
+  width: 40%;
+  top: 56.4%;
+  left: 2.5%;
   z-index: 2;
 }
 
 .nitty-ceremonies {
-  width: 37%;
+  width: 40%;
+  top: 57.2%;
+  left: 51%;
+  z-index: 2;
+}
+
+.nitty-companion {
+  width: 40%;
   top: 74.6%;
-  left: 13%;
-  z-index: -1;
+  left: 6.5%;
+  z-index: 3;
 }
 
 .nitty-faq {
-  width: 36%;
-  top: 69.4%;
-  left: 62%;
-  z-index: -1;
+  width: 42%;
+  top: 73.4%;
+  left: 52%;
+  z-index: 3;
+}
+
+.nitty-map {
+  width: 54%;
+  top: 94%;
+  left: 18%;
+  z-index: 4;
+}
+
+.nitty-map span {
+  position: absolute;
+  left: 34%;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 1.75cqi;
+  line-height: 1.15;
 }
 
 .sec-four {
@@ -941,12 +953,13 @@
   border-radius: 999px;
   background: transparent;
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.4em;
   color: #fffaf6;
   font-family: "Poppins", sans-serif;
   font-size: 2.05cqi;
   line-height: 1;
+  text-decoration: none;
 }
 
 .sched-handy img {
