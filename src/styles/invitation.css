@@ -1110,7 +1110,7 @@
 }
 
 .page-five .page-section {
-  aspect-ratio: 3375 / 2400;
+  aspect-ratio: 3375 / 2391;
   height: auto;
 }
 
@@ -1247,7 +1247,7 @@
 .letter-view.is-settled .page-five .page-section {
   width: 100%;
   height: auto;
-  aspect-ratio: 3375 / 2400;
+  aspect-ratio: 3375 / 2391;
 }
 
 @media (max-aspect-ratio: 9 / 16) {

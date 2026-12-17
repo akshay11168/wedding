@@ -1,5 +1,6 @@
 ---
 import Nav from '../components/Nav.astro';
+import Seo from '../components/Seo.astro';
 import { site } from '../config';
 import '../styles/site.css';
 
@@ -10,7 +11,11 @@ const open = site.photos === 'open';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Photos</title>
+    <Seo
+      title="Wedding Photos | Debadrita & Akshay"
+      description="Photos from Debadrita and Akshay's Kolkata wedding will be shared here after the celebrations."
+      noindex={true}
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@400;500&display=swap" rel="stylesheet" />

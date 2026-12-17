@@ -1,5 +1,6 @@
 ---
 import { site } from '../config';
+import Seo from '../components/Seo.astro';
 import '../styles/site.css';
 import '../styles/invitation.css';
 
@@ -18,15 +19,98 @@ const reelFrames = [
 if (site.defaultView === 'photos') {
   return Astro.redirect('/photos');
 }
+
+const description =
+  'Debadrita and Akshay are getting married in Kolkata on 25 and 26 January 2027. See the venue, schedule, dress code, and how to RSVP.';
+const venue = {
+  '@type': 'Place',
+  name: 'NKDA Community Centre',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Action Area 1, next to Biswa Bangla Gate',
+    addressLocality: 'New Town',
+    addressRegion: 'West Bengal',
+    addressCountry: 'IN',
+  },
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Event',
+      name: "Debadrita and Akshay's Wedding",
+      description,
+      startDate: '2027-01-25T12:00:00+05:30',
+      endDate: '2027-01-26T23:00:00+05:30',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      eventStatus: 'https://schema.org/EventScheduled',
+      image: 'https://wedding.biradarakshay.com/page-1/section-1/our-photo.webp',
+      url: 'https://wedding.biradarakshay.com/',
+      location: venue,
+      organizer: [
+        { '@type': 'Person', name: 'Debadrita Biyas' },
+        { '@type': 'Person', name: 'Akshay Biradar' },
+      ],
+      subEvent: [
+        { '@type': 'Event', name: 'Haldi Hues', startDate: '2027-01-25T12:00:00+05:30', location: venue },
+        { '@type': 'Event', name: 'Sangeet Soirée', startDate: '2027-01-25T18:00:00+05:30', location: venue },
+        { '@type': 'Event', name: 'Maharashtrian Wedding', startDate: '2027-01-26T10:00:00+05:30', location: venue },
+        { '@type': 'Event', name: 'Bengali Wedding', startDate: '2027-01-26T18:00:00+05:30', location: venue },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Where will the celebrations take place?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Both days are at the NKDA Community Centre, New Town, Kolkata, in Action Area 1, next to Biswa Bangla Gate. Day 1 is on the lawn. Day 2 is in the banquet hall and rooftop, with a different entrance.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What should I wear to each event?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'An attire guide with dress codes and inspiration for each celebration is linked from the invitation.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Will vegetarian food options be available at all the celebrations?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Haldi, Sangeet, and the Maharashtrian wedding are exclusively vegetarian. The Bengali wedding on the evening of 26 January serves vegetarian and non-vegetarian dishes separately.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do I need to attend all four events?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Guests are welcome for all four celebrations on 25 and 26 January 2027, and can join whichever events they can attend.',
+          },
+        },
+      ],
+    },
+  ],
+};
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Debadrita & Akshay</title>
+    <Seo
+      title="Debadrita & Akshay's Wedding | Kolkata, January 2027"
+      description={description}
+      jsonLd={jsonLd}
+    />
   </head>
   <body class="invite-body">
+    <main>
     <article class="invite">
       <header class="cover">
         <img class="flourish flourish-tl" src="/page-1/section-1/red-flower-on-black-top-left-section.webp" width="145" height="149" alt="" decoding="async" />
@@ -157,10 +241,10 @@ if (site.defaultView === 'photos') {
                 <span class="nitty-script">Nitty Gritty</span>
                 <span class="nitty-of">Of It All...</span>
               </h2>
-              <a class="nitty-card nitty-dress" href="https://static-hosting.biradarakshay.com/events/wedding/wedding_dress_code_akshay_debadrita.pdf" target="_blank" rel="noopener noreferrer">
+              <a id="attire" class="nitty-card nitty-dress" href="https://static-hosting.biradarakshay.com/events/wedding/wedding_dress_code_akshay_debadrita.pdf" target="_blank" rel="noopener noreferrer">
                 <img src={blank} data-src="/page-2/section-2/dress_code.webp" width="860" height="793" alt="Wondering what to wear? View Dress Code Guide." decoding="async" />
               </a>
-              <a class="nitty-card nitty-ceremonies" href="#events">
+              <a id="ceremonies" class="nitty-card nitty-ceremonies" href="#events">
                 <img src={blank} data-src="/page-2/section-2/ceremonies.webp" width="860" height="724" alt="Ceremonies. We're saying I do twice. Explore Event Schedule." decoding="async" />
               </a>
               <a class="nitty-card nitty-companion" href={companionGuide} target="_blank" rel="noopener noreferrer">
@@ -230,14 +314,14 @@ if (site.defaultView === 'photos') {
             </div>
           </div>
           <div class="page-frame page-five">
-            <img class="page-section" src={blank} data-src="/page-2/section-5/2nd-page-background-5-section.webp" width="1800" height="1280" alt="" decoding="async" loading="lazy" />
+            <img class="page-section" src={blank} data-src="/page-2/section-5/2nd-page-background-5-section.webp" width="1800" height="1276" alt="" decoding="async" loading="lazy" />
             <a
               class="rsvp-pillar"
               href="https://docs.google.com/forms/d/e/1FAIpQLScvoRNTZS6938s95wJEHndW3_N70_fxE6MJ7D0hFgXj4vWeAQ/viewform?usp=header"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="RSVP by December 22nd, 2026"
-            >RSVP by December 22nd, 2026</a>
+              aria-label="RSVP by December 26th, 2026"
+            >RSVP by December 26th, 2026</a>
           </div>
           <div class="page-frame page-six">
             <section class="sec-faq" id="faq" aria-labelledby="faq-title">
@@ -298,6 +382,7 @@ if (site.defaultView === 'photos') {
         </div>
       </section>
     </article>
+    </main>
     <script>
       import '../scripts/letter.js';
     </script>
