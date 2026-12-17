@@ -3,12 +3,15 @@ import { site } from '../config';
 import '../styles/site.css';
 import '../styles/invitation.css';
 
+const blank =
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
 const reelFrames = [
-  '/page-2/section-4/wedding.png',
-  '/page-2/section-4/dance.png',
-  '/page-2/section-4/run.png',
-  '/page-2/section-4/couple-red.png',
-  '/page-2/section-4/car.png',
+  ['/page-2/section-4/wedding.webp', 428, 487],
+  ['/page-2/section-4/dance.webp', 101, 150],
+  ['/page-2/section-4/run.webp', 149, 108],
+  ['/page-2/section-4/couple-red.webp', 115, 150],
+  ['/page-2/section-4/car.webp', 149, 112],
 ];
 
 if (site.defaultView === 'photos') {
@@ -25,21 +28,21 @@ if (site.defaultView === 'photos') {
   <body class="invite-body">
     <article class="invite">
       <header class="cover">
-        <img class="flourish flourish-tl" src="/page-1/section-1/red-flower-on-black-top-left-section.png" alt="" />
-        <img class="flourish flourish-orchid-tl" src="/page-1/section-1/orchids-right.png" alt="" />
-        <img class="flourish flourish-tr" src="/page-1/section-1/orchids-right.png" alt="" />
-        <img class="flourish flourish-name" src="/page-1/section-1/flower-top-section.png" alt="" />
-        <img class="flourish flourish-mid" src="/page-1/section-1/flower-left-mid-section-top-right.png" alt="" />
+        <img class="flourish flourish-tl" src="/page-1/section-1/red-flower-on-black-top-left-section.webp" width="145" height="149" alt="" decoding="async" />
+        <img class="flourish flourish-orchid-tl" src="/page-1/section-1/orchids-right.webp" width="136" height="149" alt="" decoding="async" />
+        <img class="flourish flourish-tr" src="/page-1/section-1/orchids-right.webp" width="136" height="149" alt="" decoding="async" />
+        <img class="flourish flourish-name" src="/page-1/section-1/flower-top-section.png" width="194" height="200" alt="" decoding="async" />
+        <img class="flourish flourish-mid" src="/page-1/section-1/flower-left-mid-section-top-right.png" width="200" height="186" alt="" decoding="async" />
         <p class="cover-links">
           <a href="#letter-view">Get Event Details</a>
           <a href="#letter-view">Get Dress Code</a>
         </p>
         <h1 class="names"><span class="name">Debadrita</span> <span class="amp">&amp;</span> <span class="name">Akshay</span></h1>
         <figure class="polaroid">
-          <img src="/page-1/section-1/our-photo.png" alt="Debadrita and Akshay on a boat at sunset" />
-          <img class="sticker rose" src="/page-1/section-1/flower-newspaper-rose.png" alt="" />
-          <img class="sticker heart-seal" src="/page-1/section-1/heart-stamp.png" alt="" />
-          <img class="sticker butterfly" src="/page-1/section-1/butterfly-page1.png" alt="" />
+          <img src="/page-1/section-1/our-photo.webp" width="1100" height="783" alt="Debadrita and Akshay on a boat at sunset" fetchpriority="high" decoding="async" />
+          <img class="sticker rose" src="/page-1/section-1/flower-newspaper-rose.png" width="156" height="200" alt="" decoding="async" />
+          <img class="sticker heart-seal" src="/page-1/section-1/heart-stamp.png" width="185" height="200" alt="" decoding="async" />
+          <img class="sticker butterfly" src="/page-1/section-1/butterfly-page1.png" width="131" height="200" alt="" decoding="async" />
         </figure>
         <p class="married">are getting married</p>
         <p class="date">Kolkata, January 26th, 2027</p>
@@ -53,24 +56,24 @@ if (site.defaultView === 'photos') {
           <p class="east-line">Our Stories Found Each Other</p>
           <div class="east-row">
             <figure class="mirror mirror-left">
-              <img src="/page-1/section-1/mirror-left.png" alt="" />
+              <img src="/page-1/section-1/mirror-left.webp" width="437" height="534" alt="" decoding="async" />
               <figcaption>Somewhere<br />it started...</figcaption>
             </figure>
             <div class="heart" aria-hidden="true">
-              <img class="heart-left" src="/page-1/section-1/heart-left.png" alt="" />
-              <img class="heart-right" src="/page-1/section-1/heart-right.png" alt="" />
+              <img class="heart-left" src="/page-1/section-1/heart-left.webp" width="560" height="874" alt="" decoding="async" />
+              <img class="heart-right" src="/page-1/section-1/heart-right.webp" width="560" height="959" alt="" decoding="async" />
             </div>
             <figure class="mirror mirror-right">
-              <img src="/page-1/section-1/mirror-right.png" alt="" />
+              <img src="/page-1/section-1/mirror-right.webp" width="437" height="534" alt="" decoding="async" />
               <figcaption>Somewhere<br />it led...</figcaption>
             </figure>
           </div>
         </div>
         <div class="skyline" aria-hidden="true">
-          <img class="sky-city" src="/page-1/section-1/skyline.png" alt="" />
-          <img class="sky-blossom" src="/page-1/section-1/blossom.png" alt="" />
-          <img class="sky-tree" src="/page-1/section-1/tree.png" alt="" />
-          <img class="sky-van" src="/page-1/section-1/van.png" alt="" />
+          <img class="sky-city" src="/page-1/section-1/skyline.webp" width="1096" height="203" alt="" decoding="async" />
+          <img class="sky-blossom" src="/page-1/section-1/blossom.webp" width="149" height="140" alt="" decoding="async" />
+          <img class="sky-tree" src="/page-1/section-1/tree.webp" width="116" height="149" alt="" decoding="async" />
+          <img class="sky-van" src="/page-1/section-1/van.webp" width="520" height="240" alt="" decoding="async" />
         </div>
       </header>
 
@@ -85,7 +88,7 @@ if (site.defaultView === 'photos') {
             <defs>
               <pattern id="paper-left" patternUnits="userSpaceOnUse" width="200" height="100">
                 <rect width="200" height="100" fill="#f6f0e6" />
-                <image href="/page-1/section-2/paper.jpg" width="200" height="100" preserveAspectRatio="xMidYMid slice" />
+                <image href="/page-1/section-2/paper.webp" width="200" height="100" preserveAspectRatio="xMidYMid slice" />
               </pattern>
             </defs>
             <path d="M0 12 L0 88 Q0 100 12 100 L188 100 Q200 100 189.27 94.63 L10.73 5.37 Q0 0 0 12 Z" />
@@ -96,7 +99,7 @@ if (site.defaultView === 'photos') {
             <defs>
               <pattern id="paper-right" patternUnits="userSpaceOnUse" width="200" height="100">
                 <rect width="200" height="100" fill="#f6f0e6" />
-                <image href="/page-1/section-2/paper.jpg" width="200" height="100" preserveAspectRatio="xMidYMid slice" />
+                <image href="/page-1/section-2/paper.webp" width="200" height="100" preserveAspectRatio="xMidYMid slice" />
               </pattern>
             </defs>
             <path d="M200 12 L200 88 Q200 100 188 100 L12 100 Q0 100 10.73 94.63 L189.27 5.37 Q200 0 200 12 Z" />
@@ -107,7 +110,7 @@ if (site.defaultView === 'photos') {
             <defs>
               <pattern id="paper-bottom" patternUnits="userSpaceOnUse" width="200" height="100">
                 <rect width="200" height="100" fill="#f6f0e6" />
-                <image href="/page-1/section-2/paper.jpg" width="200" height="100" preserveAspectRatio="xMidYMid slice" />
+                <image href="/page-1/section-2/paper.webp" width="200" height="100" preserveAspectRatio="xMidYMid slice" />
               </pattern>
             </defs>
             <path d="M12 100 L188 100 Q200 100 189.71 93.83 L110.29 46.17 Q100 40 89.71 46.17 L10.29 93.83 Q0 100 12 100 Z" />
@@ -118,21 +121,21 @@ if (site.defaultView === 'photos') {
             <defs>
               <pattern id="paper-top" patternUnits="userSpaceOnUse" width="200" height="50">
                 <rect width="200" height="50" fill="#f6f0e6" />
-                <image href="/page-1/section-2/paper.jpg" width="200" height="50" preserveAspectRatio="xMidYMid slice" />
+                <image href="/page-1/section-2/paper.webp" width="200" height="50" preserveAspectRatio="xMidYMid slice" />
               </pattern>
             </defs>
             <path d="M12 0 L188 0 Q200 0 189.27 5.37 L110.73 44.63 Q100 50 89.27 44.63 L10.73 5.37 Q0 0 12 0 Z" />
           </svg>
           <span class="tap">Tap to Open</span>
           <span class="seal-mark">
-            <img class="seal" src="/page-1/section-2/seal.png" alt="" />
+            <img class="seal" src="/page-1/section-2/seal.webp" width="560" height="532" alt="" decoding="async" />
             <span class="monogram" aria-hidden="true">DA</span>
           </span>
           <svg class="fold-top-back" viewBox="0 0 200 50" preserveAspectRatio="none">
             <defs>
               <pattern id="paper-top-back" patternUnits="userSpaceOnUse" width="200" height="50">
                 <rect width="200" height="50" fill="#f6f0e6" />
-                <image href="/page-1/section-2/paper.jpg" width="200" height="50" preserveAspectRatio="xMidYMid slice" />
+                <image href="/page-1/section-2/paper.webp" width="200" height="50" preserveAspectRatio="xMidYMid slice" />
               </pattern>
             </defs>
             <path d="M12 50 L188 50 Q200 50 189.27 44.63 L110.73 5.37 Q100 0 89.27 5.37 L10.73 44.63 Q0 50 12 50 Z" />
@@ -140,7 +143,7 @@ if (site.defaultView === 'photos') {
         </button>
         <div class="letter-view" id="letter-view" tabindex="-1">
           <div class="page-frame">
-            <img class="page-section" src="/page-2/section-1/2nd-page-background-1-2-section.png" width="3375" height="6000" alt="" />
+            <img class="page-section" src={blank} data-src="/page-2/section-1/2nd-page-background-1-2-section.webp" width="1600" height="2845" alt="" decoding="async" />
             <section class="sec-one">
               <h2 class="part part-title">We're tying the knot!</h2>
               <p class="part part-date">Kolkata, January 25th &amp; 26th, 2027</p>
@@ -154,31 +157,31 @@ if (site.defaultView === 'photos') {
                 <span class="nitty-of">Of It All...</span>
               </h2>
               <a class="nitty-card nitty-dress" href="https://static-hosting.biradarakshay.com/events/wedding/wedding_dress_code_akshay_debadrita.pdf" target="_blank" rel="noopener noreferrer">
-                <img src="/page-2/section-2/dress_code.png" alt="Wondering what to wear? View Dress Code Guide." />
+                <img src={blank} data-src="/page-2/section-2/dress_code.webp" width="860" height="793" alt="Wondering what to wear? View Dress Code Guide." decoding="async" />
               </a>
               <a class="nitty-card nitty-ceremonies" href="#events">
-                <img src="/page-2/section-2/ceremonies.png" alt="Ceremonies. We're saying I do twice. Explore Event Schedule." />
+                <img src={blank} data-src="/page-2/section-2/ceremonies.webp" width="860" height="724" alt="Ceremonies. We're saying I do twice. Explore Event Schedule." decoding="async" />
               </a>
               <a class="nitty-card nitty-companion" href="#companion">
-                <img src="/page-2/section-2/companion_guide.png" alt="While you're here. Download Companion Guide." />
+                <img src={blank} data-src="/page-2/section-2/companion_guide.webp" width="860" height="769" alt="While you're here. Download Companion Guide." decoding="async" />
               </a>
               <a class="nitty-card nitty-faq" href="#faq">
-                <img src="/page-2/section-2/faq.png" alt="FAQ. Have questions? Know Before You Go." />
+                <img src={blank} data-src="/page-2/section-2/faq.webp" width="900" height="752" alt="FAQ. Have questions? Know Before You Go." decoding="async" />
               </a>
               <a class="nitty-map" href="https://maps.app.goo.gl/xfpwzpoB1S2xQ8eL9" target="_blank" rel="noopener noreferrer">
-                <img src="/page-2/section-2/location.png" alt="" />
+                <img src={blank} data-src="/page-2/section-2/location.webp" width="1200" height="165" alt="" decoding="async" />
                 <span>Tap to find the venue and directions to join us in the City of Joy.</span>
               </a>
             </section>
           </div>
           <div class="page-frame" id="events">
-            <img class="page-section" src="/page-2/section-3/2nd-page-background-3-4-section.png" width="3375" height="6000" alt="" />
+            <img class="page-section" src={blank} data-src="/page-2/section-3/2nd-page-background-3-4-section.webp" width="1600" height="2845" alt="" decoding="async" loading="lazy" />
             <h2 class="sched-line">
               <span class="sched-script">Schedule</span>
               <span class="sched-of">Of The</span>
               <span class="sched-events">Events</span>
             </h2>
-            <a class="sched-handy" href="https://static-hosting.biradarakshay.com/events/wedding/wedding_event_schedule_akshay_debadrita.pdf" target="_blank" rel="noopener noreferrer">Keep the Schedule Handy <img src="/page-2/section-3/download-icon.png" alt="" /></a>
+            <a class="sched-handy" href="https://static-hosting.biradarakshay.com/events/wedding/wedding_event_schedule_akshay_debadrita.pdf" target="_blank" rel="noopener noreferrer">Keep the Schedule Handy <img src={blank} data-src="/page-2/section-3/download-icon.webp" width="128" height="128" alt="" decoding="async" loading="lazy" /></a>
             <p class="sched-date">Kolkata,<br>January 25<sup>th</sup> &amp;<br>26<sup>th</sup>, 2027</p>
             <div class="events">
               <article class="ev ev-1">
@@ -217,16 +220,16 @@ if (site.defaultView === 'photos') {
             </section>
             <div class="reel" aria-hidden="true">
               <div class="reel-track">
-                {[...reelFrames, ...reelFrames].map((src) => (
+                {[...reelFrames, ...reelFrames].map(([src, w, h]) => (
                   <div class="reel-frame">
-                    <img src={src} alt="" />
+                    <img src={blank} data-src={src} width={w} height={h} alt="" decoding="async" loading="lazy" />
                   </div>
                 ))}
               </div>
             </div>
           </div>
           <div class="page-frame page-five">
-            <img class="page-section" src="/page-2/section-5/2nd-page-background-5-section.png" width="3375" height="2398" alt="" />
+            <img class="page-section" src={blank} data-src="/page-2/section-5/2nd-page-background-5-section.webp" width="1600" height="1137" alt="" decoding="async" loading="lazy" />
             <a
               class="rsvp-pillar"
               href="https://docs.google.com/forms/d/e/1FAIpQLSdNs0x_r_1Jk2pM3s_lmCc1WVLYUd6L9zGuu1C4fCfROC5WXg/viewform?usp=sharing&ouid=117515172449031305205"

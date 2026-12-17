@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Nickainley";
-  src: url("/fonts/Nickainley - Free Font/OTF/Nickainley.otf") format("opentype");
+  src: url("/fonts/web/nickainley.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "Vera Humana";
-  src: url("/fonts/vera_humana_95/Verah___.ttf") format("truetype");
+  src: url("/fonts/web/vera-humana.woff2") format("woff2");
   font-weight: 400 600;
   font-style: normal;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "Vera Humana";
-  src: url("/fonts/vera_humana_95/Verahb__.ttf") format("truetype");
+  src: url("/fonts/web/vera-humana-bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
   font-family: "Vera Humana";
-  src: url("/fonts/vera_humana_95/Verahi__.ttf") format("truetype");
+  src: url("/fonts/web/vera-humana-italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -32,7 +32,7 @@
 
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/Poppins-Full-Version/Web Fonts/Poppins/Poppins-Regular.woff2") format("woff2");
+  src: url("/fonts/web/poppins-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -40,7 +40,7 @@
 
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/Poppins-Full-Version/Web Fonts/Poppins/Poppins-Medium.woff2") format("woff2");
+  src: url("/fonts/web/poppins-500.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -48,7 +48,7 @@
 
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/Poppins-Full-Version/Web Fonts/Poppins/Poppins-SemiBold.woff2") format("woff2");
+  src: url("/fonts/web/poppins-600.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -56,7 +56,7 @@
 
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/Poppins-Full-Version/Web Fonts/Poppins/Poppins-Bold.woff2") format("woff2");
+  src: url("/fonts/web/poppins-700.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -64,7 +64,7 @@
 
 @font-face {
   font-family: "Elegant Typewriter";
-  src: url("/fonts/elegant_typewriter/ELEGANT TYPEWRITER Regular.ttf") format("truetype");
+  src: url("/fonts/web/elegant-typewriter.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -72,7 +72,7 @@
 
 @font-face {
   font-family: "Elegant Typewriter";
-  src: url("/fonts/elegant_typewriter/ELEGANT TYPEWRITER Bold.ttf") format("truetype");
+  src: url("/fonts/web/elegant-typewriter-bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -80,7 +80,7 @@
 
 @font-face {
   font-family: "Mogra";
-  src: url("/fonts/Mogra/Mogra-Regular.ttf") format("truetype");
+  src: url("/fonts/web/mogra.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -88,7 +88,7 @@
 
 @font-face {
   font-family: "Buffalo";
-  src: url("/fonts/Buffalo.otf") format("opentype");
+  src: url("/fonts/web/buffalo.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;

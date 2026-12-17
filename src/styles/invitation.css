@@ -1133,10 +1133,13 @@
 
 .page-six {
   background-color: #fcf1e0;
-  background-image: url("/page-2/section-6/2nd-page-background-6-section.png");
   background-repeat: repeat-y;
   background-position: top center;
   background-size: 100% auto;
+}
+
+.page-six.is-ready {
+  background-image: url("/page-2/section-6/2nd-page-background-6-section.webp");
 }
 
 .sec-faq {
@@ -1621,7 +1624,7 @@
 .nitty {
   position: relative;
   overflow: hidden;
-  background: #f6f0e6 url("/page-1/section-2/paper.jpg") center/cover;
+  background: #f6f0e6 url("/page-1/section-2/paper.webp") center/cover;
   padding: 1.6rem 0.85rem 1.8rem;
   text-align: center;
 }
@@ -1781,7 +1784,7 @@
 }
 
 .gift {
-  background: #f6f0e6 url("/page-1/section-2/paper.jpg") center/cover;
+  background: #f6f0e6 url("/page-1/section-2/paper.webp") center/cover;
   text-align: center;
   padding: 2.2rem 1.1rem 1.4rem;
 }
@@ -1827,7 +1830,7 @@
 }
 
 .faq {
-  background: #f6f0e6 url("/page-1/section-2/paper.jpg") center/cover;
+  background: #f6f0e6 url("/page-1/section-2/paper.webp") center/cover;
   padding: 2rem 1.1rem;
 }
 

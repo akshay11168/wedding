@@ -11,6 +11,7 @@ const halfMs = 320;
 const riseMs = 800;
 const zoomMs = 1100;
 
+let pagesReady = false;
 let savedScroll = 0;
 let animating = false;
 let open = false;
@@ -197,8 +198,19 @@ function shutFast() {
   open = false;
 }
 
+function loadLetterPages() {
+  if (pagesReady || !view) return;
+  pagesReady = true;
+  view.querySelectorAll('img[data-src]').forEach((img) => {
+    const next = img.dataset.src;
+    if (next && img.getAttribute('src') !== next) img.src = next;
+  });
+  document.querySelector('.page-six')?.classList.add('is-ready');
+}
+
 async function openLetter(target) {
   if (!letter || !view) return;
+  loadLetterPages();
   if (open) {
     target?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     return;
