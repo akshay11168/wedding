@@ -333,6 +333,64 @@ async function closeLetter(fromHistory = false) {
   foldTop?.focus();
 }
 
+function savePdf(link) {
+  if (link.dataset.downloading === 'true') return;
+  link.dataset.downloading = 'true';
+  link.classList.add('is-downloading');
+  link.setAttribute('aria-busy', 'true');
+
+  const wait = document.createElement('span');
+  wait.className = 'dl-wait';
+  wait.setAttribute('role', 'status');
+  wait.innerHTML = '<span class="dl-spin" aria-hidden="true"></span><span class="dl-label">Downloading…</span>';
+  link.appendChild(wait);
+  const label = wait.querySelector('.dl-label');
+
+  const finish = () => {
+    wait.remove();
+    link.classList.remove('is-downloading');
+    link.removeAttribute('aria-busy');
+    delete link.dataset.downloading;
+  };
+
+  fetch(link.href)
+    .then((response) => {
+      if (!response.ok || !response.body) throw new Error('download failed');
+      const total = Number(response.headers.get('content-length')) || 0;
+      const reader = response.body.getReader();
+      const chunks = [];
+      let received = 0;
+
+      const pump = () => reader.read().then(({ done, value }) => {
+        if (done) return;
+        chunks.push(value);
+        received += value.length;
+        if (total) {
+          const percent = Math.min(99, Math.round((received / total) * 100));
+          label.textContent = `Downloading… ${percent}%`;
+        }
+        return pump();
+      });
+
+      return pump().then(() => new Blob(chunks, { type: 'application/pdf' }));
+    })
+    .then((blob) => {
+      const url = URL.createObjectURL(blob);
+      const saver = document.createElement('a');
+      saver.href = url;
+      saver.download = link.getAttribute('download') || 'download.pdf';
+      document.body.appendChild(saver);
+      saver.click();
+      saver.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      finish();
+    })
+    .catch(() => {
+      finish();
+      window.location.assign(link.href);
+    });
+}
+
 seal?.addEventListener('click', () => openLetter());
 
 foldTop?.addEventListener('click', () => openLetter());
@@ -341,28 +399,15 @@ window.addEventListener('popstate', () => {
   if (seeded) closeLetter(true);
 });
 
-document.addEventListener('click', async (event) => {
+document.addEventListener('click', (event) => {
   const fileLink = event.target.closest('a[download]');
   if (fileLink) {
-    const href = fileLink.getAttribute('href');
-    if (!href || href.startsWith('blob:') || /^https?:/i.test(href)) return;
-    event.preventDefault();
-    try {
-      const response = await fetch(href);
-      if (!response.ok) throw new Error('download failed');
-      const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
-      const saver = document.createElement('a');
-      saver.href = url;
-      saver.download = fileLink.getAttribute('download') || 'download';
-      document.body.appendChild(saver);
-      saver.click();
-      saver.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } catch {
-      window.location.assign(href);
+    const href = fileLink.getAttribute('href') || '';
+    if (/\.pdf(?:$|[?#])/i.test(href)) {
+      event.preventDefault();
+      savePdf(fileLink);
+      return;
     }
-    return;
   }
 
   const link = event.target.closest('a[href^="#"]');
