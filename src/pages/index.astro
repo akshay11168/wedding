@@ -100,7 +100,7 @@ const jsonLd = {
 };
 ---
 
-<html lang="en">
+<html lang="en" class="is-booting">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -109,8 +109,61 @@ const jsonLd = {
       description={description}
       jsonLd={jsonLd}
     />
+    <style>
+      .boot {
+        position: fixed;
+        z-index: 300;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.1rem;
+        margin: 0;
+        background: #4a0c0c;
+        color: #f6efe6;
+        font-family: Georgia, "Times New Roman", serif;
+        text-align: center;
+        transition: opacity 0.35s ease, visibility 0.35s ease;
+      }
+      .boot-names {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 400;
+      }
+      .boot-spin {
+        width: 1.6rem;
+        height: 1.6rem;
+        border: 2px solid rgba(246, 239, 230, 0.35);
+        border-top-color: #f6efe6;
+        border-radius: 50%;
+        animation: boot-spin 0.7s linear infinite;
+      }
+      .boot-status {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      html:not(.is-booting) .boot {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-spin { animation: none; }
+      }
+    </style>
   </head>
   <body class="invite-body">
+    <div class="boot" role="status" aria-live="polite">
+      <p class="boot-names">Debadrita &amp; Akshay</p>
+      <span class="boot-spin" aria-hidden="true"></span>
+      <p class="boot-status">Preparing your invitation</p>
+    </div>
+    <noscript><style>.boot { display: none; }</style></noscript>
     <main>
     <article class="invite">
       <header class="cover">
@@ -385,6 +438,7 @@ const jsonLd = {
     </article>
     </main>
     <script>
+      import '../scripts/boot.js';
       import '../scripts/letter.js';
     </script>
   </body>

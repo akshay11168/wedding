@@ -1349,22 +1349,22 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .flourish-tl { animation: in-tl 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.05s; }
-  .flourish-orchid-tl { animation: in-orchid-tl 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.05s; }
-  .flourish-tr { animation: in-tr 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.14s; }
-  .flourish-name { animation: in-name 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.24s; }
-  .polaroid { animation: in-polaroid 0.75s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.32s; }
-  .sticker.rose { animation: in-rose 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.46s; }
-  .sticker.heart-seal { animation: in-seal 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.58s; }
-  .sticker.butterfly { animation: in-butterfly 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.66s; }
-  .flourish-mid { animation: in-mid 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.76s; }
-  .mirror-left { animation: in-left 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.7s; }
-  .heart { animation: in-up 0.75s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.82s; }
-  .mirror-right { animation: in-right 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.94s; }
-  .skyline { animation: in-up 0.75s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 1s; }
-  .sky-van { animation: in-left 0.65s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 1.2s; }
-  .letter { animation: in-up 0.75s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 1.25s; }
-  .tap { animation: tap-bob 1.2s ease-in-out infinite; }
+  html.is-ready .flourish-tl { animation: in-tl 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.05s; }
+  html.is-ready .flourish-orchid-tl { animation: in-orchid-tl 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.05s; }
+  html.is-ready .flourish-tr { animation: in-tr 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.14s; }
+  html.is-ready .flourish-name { animation: in-name 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.24s; }
+  html.is-ready .polaroid { animation: in-polaroid 0.75s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.32s; }
+  html.is-ready .sticker.rose { animation: in-rose 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.46s; }
+  html.is-ready .sticker.heart-seal { animation: in-seal 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.58s; }
+  html.is-ready .sticker.butterfly { animation: in-butterfly 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.66s; }
+  html.is-ready .flourish-mid { animation: in-mid 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.76s; }
+  html.is-ready .mirror-left { animation: in-left 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.7s; }
+  html.is-ready .heart { animation: in-up 0.75s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.82s; }
+  html.is-ready .mirror-right { animation: in-right 0.7s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 0.94s; }
+  html.is-ready .skyline { animation: in-up 0.75s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 1s; }
+  html.is-ready .sky-van { animation: in-left 0.65s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 1.2s; }
+  html.is-ready .letter { animation: in-up 0.75s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; animation-delay: 1.25s; }
+  html.is-ready .tap { animation: tap-bob 1.2s ease-in-out infinite; }
 }
 
 @media (prefers-reduced-motion: reduce) {
