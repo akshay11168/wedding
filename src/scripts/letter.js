@@ -341,7 +341,30 @@ window.addEventListener('popstate', () => {
   if (seeded) closeLetter(true);
 });
 
-document.addEventListener('click', (event) => {
+document.addEventListener('click', async (event) => {
+  const fileLink = event.target.closest('a[download]');
+  if (fileLink) {
+    const href = fileLink.getAttribute('href');
+    if (!href || href.startsWith('blob:') || /^https?:/i.test(href)) return;
+    event.preventDefault();
+    try {
+      const response = await fetch(href);
+      if (!response.ok) throw new Error('download failed');
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const saver = document.createElement('a');
+      saver.href = url;
+      saver.download = fileLink.getAttribute('download') || 'download';
+      document.body.appendChild(saver);
+      saver.click();
+      saver.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      window.location.assign(href);
+    }
+    return;
+  }
+
   const link = event.target.closest('a[href^="#"]');
   if (!link) return;
   const id = link.getAttribute('href').slice(1);

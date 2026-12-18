@@ -7,6 +7,7 @@ import '../styles/invitation.css';
 const blank =
   'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const companionGuide = '/page-2/section-3/The_Companion_Travel_Guide.pdf';
+const companionFile = 'The Companion Travel Guide.pdf';
 
 const reelFrames = [
   ['/page-2/section-4/wedding.webp', 428, 487],
@@ -247,7 +248,7 @@ const jsonLd = {
               <a id="ceremonies" class="nitty-card nitty-ceremonies" href="#events">
                 <img src={blank} data-src="/page-2/section-2/ceremonies.webp" width="860" height="724" alt="Ceremonies. We're saying I do twice. Explore Event Schedule." decoding="async" />
               </a>
-              <a class="nitty-card nitty-companion" href={companionGuide} target="_blank" rel="noopener noreferrer">
+              <a class="nitty-card nitty-companion" href={companionGuide} download={companionFile}>
                 <img src={blank} data-src="/page-2/section-2/companion_guide.webp" width="860" height="769" alt="While you're here. Download Companion Guide." decoding="async" />
               </a>
               <a class="nitty-card nitty-faq" href="#faq">
@@ -333,7 +334,7 @@ const jsonLd = {
                 </details>
                 <details class="faq-item">
                   <summary>Is there a Kolkata itinerary I can refer to while planning my trip?</summary>
-                  <p><a href={companionGuide} target="_blank" rel="noopener noreferrer">Download Companion Guide</a>. We've put together a little Kolkata travel guide for you to download, complete with a suggested itinerary, local experiences, and food recommendations. This should help you plan your trip before you arrive. Once you're here, we'll also share a more detailed guide to help you make the most of your time in the city!</p>
+                  <p><a href={companionGuide} download={companionFile}>Download Companion Guide</a>. We've put together a little Kolkata travel guide for you to download, complete with a suggested itinerary, local experiences, and food recommendations. This should help you plan your trip before you arrive. Once you're here, we'll also share a more detailed guide to help you make the most of your time in the city!</p>
                 </details>
                 <details class="faq-item">
                   <summary>What should I wear to each event?</summary>
@@ -357,11 +358,11 @@ const jsonLd = {
                 </details>
                 <details class="faq-item">
                   <summary>Is there anything I should bring along?</summary>
-                  <p>Just bring yourself, your festive spirit, and your appetite! If you're travelling to Kolkata, our <a href={companionGuide} target="_blank" rel="noopener noreferrer">Companion Guide</a> will help you plan your trip and make the most of your stay.</p>
+                  <p>Just bring yourself, your festive spirit, and your appetite! If you're travelling to Kolkata, our <a href={companionGuide} download={companionFile}>Companion Guide</a> will help you plan your trip and make the most of your stay.</p>
                 </details>
                 <details class="faq-item">
                   <summary>What if I'd like to try something beyond the wedding menu?</summary>
-                  <p>Kolkata has far too much delicious food to limit yourself to just the wedding spread! Head to our <a href={companionGuide} target="_blank" rel="noopener noreferrer">Companion Guide</a> for a curated list of must-try local dishes and recommendations from some of Kolkata's most iconic eateries. From beloved Bengali delicacies to the city's famous street food, there's plenty to savour beyond the celebrations!</p>
+                  <p>Kolkata has far too much delicious food to limit yourself to just the wedding spread! Head to our <a href={companionGuide} download={companionFile}>Companion Guide</a> for a curated list of must-try local dishes and recommendations from some of Kolkata's most iconic eateries. From beloved Bengali delicacies to the city's famous street food, there's plenty to savour beyond the celebrations!</p>
                 </details>
                 <details class="faq-item">
                   <summary>Do I have to stay at the accommodation arranged for me?</summary>
