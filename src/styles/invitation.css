@@ -710,6 +710,11 @@
   box-shadow: 0 8px 18px rgba(40, 24, 16, 0.16);
 }
 
+.sched-handy.is-downloading {
+  background: #7a2430;
+  border-color: #7a2430;
+}
+
 .sched-handy.is-downloading > :not(.dl-wait) {
   visibility: hidden;
 }
@@ -718,8 +723,12 @@
   position: absolute;
   inset: 0;
   justify-content: center;
+  border-radius: inherit;
+  background: #7a2430;
   color: #fffaf6;
-  font-size: 2.05cqi;
+  font-size: 1.9cqi;
+  padding: 0 0.85em;
+  white-space: nowrap;
 }
 
 .faq-item a.is-downloading .dl-wait {
